@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+       SEO-BASICS — Hier anpassen
+       ============================================================ -->
+  <title>Musterbetrieb GmbH – Ihr Handwerker in Musterstadt</title>
+  <meta name="description" content="Kurze Beschreibung des Betriebs – was, wo, für wen. Ca. 155 Zeichen." />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph (für geteilte Links in WhatsApp, LinkedIn usw.) -->
+  <meta property="og:title" content="Musterbetrieb GmbH – Ihr Handwerker in Musterstadt" />
+  <meta property="og:description" content="Kurze Beschreibung des Betriebs." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.musterbetrieb.de" />
+  <!-- <meta property="og:image" content="https://www.musterbetrieb.de/assets/og-bild.jpg" /> -->
+
+  <!-- ============================================================
+       SCHEMA.ORG LocalBusiness — Wichtig für Google
+       Alle Felder mit echten Daten befüllen
+       ============================================================ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Musterbetrieb GmbH",
+    "description": "Kurze Beschreibung des Betriebs.",
+    "url": "https://www.musterbetrieb.de",
+    "telephone": "+49-XXX-XXXXXXXX",
+    "email": "info@musterbetrieb.de",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Musterstraße 1",
+      "addressLocality": "Musterstadt",
+      "postalCode": "00000",
+      "addressCountry": "DE"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+        "opens": "08:00",
+        "closes": "17:00"
+      }
+    ],
+    "image": "https://www.musterbetrieb.de/assets/hero.jpg"
+  }
+  </script>
+
+  <!-- Google Fonts — hier nach Styleguide tauschen -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — Farben & Fonts hier zentral ändern
+       ============================================================ */
+    :root {
+      --color-bg:         #FAFAF8;
+      --color-surface:    #FFFFFF;
+      --color-text:       #1A1A18;
+      --color-text-muted: #6B6B64;
+      --color-accent:     #2C5F2E;      /* Primärfarbe — nach Styleguide tauschen */
+      --color-accent-light: #EAF0EA;
+      --color-border:     #E4E4DC;
+      --color-cta:        #2C5F2E;
+      --color-cta-hover:  #1E4220;
+
+      --font-display: 'Syne', sans-serif;
+      --font-body:    'Lora', serif;
+
+      --radius-sm: 4px;
+      --radius-md: 10px;
+      --radius-lg: 18px;
+
+      --max-width: 1100px;
+      --section-gap: 96px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+
+    a { color: inherit; text-decoration: none; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 250, 248, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      transition: box-shadow 0.2s;
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+    }
+
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .navbar__logo {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-text);
+      letter-spacing: -0.01em;
+    }
+
+    /* Desktop-Navigation */
+    .navbar__links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .navbar__links a {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      transition: color 0.15s;
+    }
+
+    .navbar__links a:hover { color: var(--color-accent); }
+
+    /* CTA in Navbar */
+    .navbar__cta {
+      display: none; /* auf Mobile versteckt, kommt im Hero */
+    }
+
+    /* Hamburger (Mobile) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-text);
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--color-bg);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--color-text);
+      transition: color 0.15s;
+    }
+
+    .mobile-menu a:hover { color: var(--color-accent); }
+
+    .mobile-menu__close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--color-text);
+      line-height: 1;
+    }
+
+    @media (max-width: 768px) {
+      .navbar__links { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    @media (min-width: 769px) {
+      .navbar__cta { display: inline-flex; }
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: var(--radius-md);
+      padding: 14px 28px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      border: none;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--color-cta);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--color-cta-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(44,95,46,0.25);
+    }
+
+    .btn-secondary {
+      background: var(--color-surface);
+      color: var(--color-text);
+      border: 1.5px solid var(--color-border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .btn-phone {
+      background: var(--color-accent-light);
+      color: var(--color-accent);
+      border: 1.5px solid var(--color-accent);
+      font-size: 1.05rem;
+      padding: 16px 32px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-phone:hover {
+      background: var(--color-accent);
+      color: #fff;
+    }
+
+    /* ============================================================
+       SECTION 1 — HERO
+       ============================================================ */
+    .hero {
+      padding: 80px 0 72px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Dezente Hintergrundtextur */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 80% 20%, var(--color-accent-light) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-accent-light);
+      color: var(--color-accent);
+      font-family: var(--font-display);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(44,95,46,0.2);
+    }
+
+    .hero__eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-accent);
+    }
+
+    .hero__title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--color-text);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero__title em {
+      font-style: normal;
+      color: var(--color-accent);
+    }
+
+    .hero__subtitle {
+      font-size: 1.1rem;
+      color: var(--color-text-muted);
+      margin-bottom: 36px;
+      max-width: 480px;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* Bild-Platzhalter Hero */
+    .hero__image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--color-border);
+      position: relative;
+    }
+
+    .hero__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ⚠️ Foto-Platzhalter — dieses Element vor Live-Gang mit echtem Bild ersetzen */
+    .placeholder-image {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--color-border);
+      color: var(--color-text-muted);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .placeholder-image svg {
+      opacity: 0.35;
+    }
+
+    .placeholder-label {
+      display: inline-block;
+      background: #FFF3CD;
+      color: #856404;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+
+    /* Trust-Badges */
+    .hero__trust {
+      display: flex;
+      gap: 24px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+    }
+
+    .trust-item svg { color: var(--color-accent); flex-shrink: 0; }
+
+    @media (max-width: 768px) {
+      .hero { padding: 48px 0 56px; }
+      .hero__inner { grid-template-columns: 1fr; gap: 36px; }
+      .hero__image { order: -1; }
+      .hero__title { font-size: 2rem; }
+    }
+
+    /* ============================================================
+       SECTION 2 — LEISTUNGEN
+       ============================================================ */
+    .leistungen {
+      padding: var(--section-gap) 0;
+      background: var(--color-surface);
+    }
+
+    .section-header {
+      max-width: 560px;
+      margin-bottom: 56px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      color: var(--color-text-muted);
+      font-size: 1.05rem;
+    }
+
+    .leistungen__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .leistung-card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .leistung-card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.07);
+    }
+
+    .leistung-card__icon {
+      width: 44px;
+      height: 44px;
+      background: var(--color-accent-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--color-accent);
+    }
+
+    .leistung-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+
+    .leistung-card p {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+
+    /* Bild neben Leistungen (optional, auskommentiert aktivieren) */
+    .leistungen__with-image {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .leistungen__image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      position: sticky;
+      top: 80px;
+    }
+
+    .leistungen__image img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+      .leistungen__with-image { grid-template-columns: 1fr; }
+      .leistungen__image { aspect-ratio: 4/3; position: static; }
+    }
+
+    /* ============================================================
+       SECTION 3 — ANFAHRT & ÖFFNUNGSZEITEN
+       ============================================================ */
+    .anfahrt {
+      padding: var(--section-gap) 0;
+      background: var(--color-bg);
+    }
+
+    .anfahrt__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .anfahrt__info h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .adresse-block {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      margin-bottom: 24px;
+    }
+
+    .adresse-block h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+      margin-bottom: 12px;
+    }
+
+    .adresse-block p {
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .oeffnungszeiten {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .oeffnungszeiten h3 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+      margin-bottom: 16px;
+    }
+
+    .oz-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--color-border);
+      font-size: 0.95rem;
+    }
+
+    .oz-row:last-child { border-bottom: none; }
+
+    .oz-row .day { color: var(--color-text); }
+    .oz-row .time { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+    .oz-row.today .day { color: var(--color-accent); font-weight: 600; }
+    .oz-row.today .time { color: var(--color-accent); font-weight: 600; }
+    .oz-row.closed .time { color: #C0392B; }
+
+    /* Google Maps Embed */
+    .anfahrt__map {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      border: 1px solid var(--color-border);
+      position: sticky;
+      top: 80px;
+    }
+
+    /* ⚠️ Google Maps Embed — src mit echtem Embed-Link ersetzen
+       maps.google.com > Karte suchen > Teilen > Karte einbetten */
+    .anfahrt__map iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .map-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: var(--color-border);
+      color: var(--color-text-muted);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 24px;
+      min-height: 340px;
+    }
+
+    @media (max-width: 768px) {
+      .anfahrt__inner { grid-template-columns: 1fr; }
+      .anfahrt__map { position: static; aspect-ratio: 4/3; min-height: 260px; }
+    }
+
+    /* ============================================================
+       SECTION 4 — KONTAKT
+       ============================================================ */
+    .kontakt {
+      padding: var(--section-gap) 0;
+      background: var(--color-surface);
+    }
+
+    .kontakt__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .kontakt__intro h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .kontakt__intro p {
+      color: var(--color-text-muted);
+      margin-bottom: 28px;
+      font-size: 1.05rem;
+    }
+
+    .kontakt__channels {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .channel-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .channel-item svg { color: var(--color-accent); flex-shrink: 0; }
+
+    .channel-item a { color: var(--color-text); transition: color 0.15s; }
+    .channel-item a:hover { color: var(--color-accent); }
+
+    /* Kontaktformular */
+    .contact-form {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+    }
+
+    .contact-form h3 {
+      font-size: 1.2rem;
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: var(--color-text);
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: var(--color-surface);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(44,95,46,0.12);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 130px; }
+
+    /* Honeypot — Spam-Schutz, bitte nicht entfernen */
+    .honeypot { display: none !important; }
+
+    .form-group.required label::after {
+      content: ' *';
+      color: #C0392B;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      font-size: 1rem;
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--color-text-muted);
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    .form-success {
+      display: none;
+      background: var(--color-accent-light);
+      border: 1px solid var(--color-accent);
+      color: var(--color-accent);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 16px;
+    }
+
+    /* Anruf-Button Bereich */
+    .phone-cta-block {
+      background: var(--color-accent);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      margin-top: 32px;
+      text-align: center;
+    }
+
+    .phone-cta-block p {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      opacity: 0.85;
+    }
+
+    .phone-cta-block .btn-phone {
+      background: #fff;
+      color: var(--color-accent);
+      border-color: transparent;
+      font-size: 1.1rem;
+    }
+
+    .phone-cta-block .btn-phone:hover {
+      background: var(--color-accent-light);
+    }
+
+    @media (max-width: 768px) {
+      .kontakt__inner { grid-template-columns: 1fr; gap: 40px; }
+      .contact-form { padding: 28px 20px; }
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      background: var(--color-text);
+      color: rgba(255,255,255,0.65);
+      padding: 40px 0;
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer__brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: #fff;
+      font-size: 1rem;
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer__links a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.55);
+      transition: color 0.15s;
+    }
+
+    .footer__links a:hover { color: #fff; }
+
+    .footer__copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.35);
+    }
+
+    @media (max-width: 600px) {
+      .footer__inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+
+    /* ============================================================
+       UTILITY
+       ============================================================ */
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Fade-in on scroll — wird per JS aktiviert */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="container">
+      <nav class="navbar__inner" aria-label="Hauptnavigation">
+
+        <!-- Logo / Firmenname — hier anpassen -->
+        <a href="#home" class="navbar__logo" aria-label="Zur Startseite">
+          Musterbetrieb&nbsp;GmbH
+        </a>
+
+        <ul class="navbar__links" role="list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#anfahrt">Anfahrt</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+
+        <!-- CTA-Button Desktop -->
+        <a href="#kontakt" class="btn btn-primary navbar__cta">Jetzt anfragen</a>
+
+        <!-- Hamburger Mobile -->
+        <button class="hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Fullscreen Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobilnavigation">
+    <button class="mobile-menu__close" id="menuClose" aria-label="Menü schließen">&#215;</button>
+    <a href="#home"       onclick="closeMobileMenu()">Home</a>
+    <a href="#leistungen" onclick="closeMobileMenu()">Leistungen</a>
+    <a href="#anfahrt"    onclick="closeMobileMenu()">Anfahrt</a>
+    <a href="#kontakt"    onclick="closeMobileMenu()">Kontakt</a>
+    <a href="#kontakt" class="btn btn-primary" onclick="closeMobileMenu()">Jetzt anfragen</a>
+  </div>
+
+  <main>
+
+    <!-- ============================================================
+         SECTION 1 — HERO
+         ============================================================ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__inner">
+
+          <div class="hero__content">
+            <!-- Eyebrow — z.B. Stadt oder Tätigkeitsfeld -->
+            <span class="hero__eyebrow">Ihr Betrieb · Musterstadt</span>
+
+            <h1 class="hero__title" id="hero-title">
+              <!-- Schlagzeile: Was + Für wen + Wo -->
+              Professionelle <em>Leistung&shy;sart</em><br>
+              in Musterstadt und Umgebung
+            </h1>
+
+            <p class="hero__subtitle">
+              Kurzer, klarer Satz was der Betrieb macht und für wen.
+              Kein Marketing-Sprech. Ehrlich und direkt.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#kontakt" class="btn btn-primary">
+                <!-- Icon Pfeil -->
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                Jetzt anfragen
+              </a>
+              <a href="tel:+49XXXXXXXXX" class="btn btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                Anrufen
+              </a>
+            </div>
+
+            <!-- Trust-Signale — nach Bedarf anpassen -->
+            <div class="hero__trust" aria-label="Vertrauenssignale">
+              <div class="trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span>⌀ 4,9 Sterne bei Google</span>
+              </div>
+              <div class="trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span>Seit XX Jahren in Musterstadt</span>
+              </div>
+              <div class="trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Kostenlose Erstberatung</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero-Bild -->
+          <div class="hero__image" role="img" aria-label="Impression des Betriebs">
+            <!-- ⚠️ FOTO-PLATZHALTER — mit echtem Bild des Betriebs ersetzen.
+                 Empfehlung: Außenansicht oder Teamfoto, mind. 800x600px, optimiert für Web. -->
+            <div class="placeholder-image" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <p>Foto des Betriebs<br>oder Team-Bild</p>
+              <span class="placeholder-label">⚠️ Vor Veröffentlichung ersetzen</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2 — LEISTUNGEN
+         ============================================================ -->
+    <section class="leistungen" id="leistungen" aria-labelledby="leistungen-title">
+      <div class="container">
+
+        <div class="leistungen__with-image">
+
+          <!-- Linke Spalte: Text + Karten -->
+          <div>
+            <div class="section-header fade-in">
+              <span class="section-label">Was wir anbieten</span>
+              <h2 id="leistungen-title">Unsere Leistungen</h2>
+              <p>Kurzer Einleitungssatz was den Betrieb auszeichnet und was Kunden erwarten können.</p>
+            </div>
+
+            <div class="leistungen__grid">
+
+              <!-- Leistungs-Karte 1 — Inhalt anpassen -->
+              <article class="leistung-card fade-in">
+                <div class="leistung-card__icon" aria-hidden="true">
+                  <!-- Icon-Beispiel: Werkzeug -->
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <h3>Leistung 1</h3>
+                <p>Kurze, konkrete Beschreibung was diese Leistung umfasst und wem sie hilft.</p>
+              </article>
+
+              <!-- Leistungs-Karte 2 -->
+              <article class="leistung-card fade-in">
+                <div class="leistung-card__icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                </div>
+                <h3>Leistung 2</h3>
+                <p>Kurze, konkrete Beschreibung was diese Leistung umfasst und wem sie hilft.</p>
+              </article>
+
+              <!-- Leistungs-Karte 3 -->
+              <article class="leistung-card fade-in">
+                <div class="leistung-card__icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                </div>
+                <h3>Leistung 3</h3>
+                <p>Kurze, konkrete Beschreibung was diese Leistung umfasst und wem sie hilft.</p>
+              </article>
+
+              <!-- Leistungs-Karte 4 — bei Bedarf entfernen oder weitere hinzufügen -->
+              <article class="leistung-card fade-in">
+                <div class="leistung-card__icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3>Leistung 4</h3>
+                <p>Kurze, konkrete Beschreibung was diese Leistung umfasst und wem sie hilft.</p>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Rechte Spalte: Bild -->
+          <div class="leistungen__image fade-in" role="img" aria-label="Arbeitseindruck des Betriebs">
+            <!-- ⚠️ FOTO-PLATZHALTER — Arbeitsimpression oder Werkstattbild -->
+            <div class="placeholder-image" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <p>Arbeitsimpression /<br>Werkstatt-Bild</p>
+              <span class="placeholder-label">⚠️ Vor Veröffentlichung ersetzen</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3 — ANFAHRT & ÖFFNUNGSZEITEN
+         ============================================================ -->
+    <section class="anfahrt" id="anfahrt" aria-labelledby="anfahrt-title">
+      <div class="container">
+        <div class="anfahrt__inner">
+
+          <!-- Info-Spalte -->
+          <div class="anfahrt__info fade-in">
+            <span class="section-label">Wo wir sind</span>
+            <h2 id="anfahrt-title">Anfahrt &amp; Öffnungszeiten</h2>
+
+            <div class="adresse-block">
+              <h3>Adresse</h3>
+              <address>
+                <!-- Adresse anpassen -->
+                <p>
+                  Musterbetrieb GmbH<br>
+                  Musterstraße 1<br>
+                  00000 Musterstadt
+                </p>
+              </address>
+            </div>
+
+            <div class="oeffnungszeiten" aria-label="Öffnungszeiten">
+              <h3>Öffnungszeiten</h3>
+              <!-- Klasse "today" hebt den heutigen Tag hervor (per JS gesetzt) -->
+              <!-- Klasse "closed" für geschlossene Tage -->
+              <div class="oz-row" data-day="1"><span class="day">Montag</span><span class="time">08:00 – 17:00</span></div>
+              <div class="oz-row" data-day="2"><span class="day">Dienstag</span><span class="time">08:00 – 17:00</span></div>
+              <div class="oz-row" data-day="3"><span class="day">Mittwoch</span><span class="time">08:00 – 17:00</span></div>
+              <div class="oz-row" data-day="4"><span class="day">Donnerstag</span><span class="time">08:00 – 17:00</span></div>
+              <div class="oz-row" data-day="5"><span class="day">Freitag</span><span class="time">08:00 – 15:00</span></div>
+              <div class="oz-row closed" data-day="6"><span class="day">Samstag</span><span class="time">Geschlossen</span></div>
+              <div class="oz-row closed" data-day="0"><span class="day">Sonntag</span><span class="time">Geschlossen</span></div>
+            </div>
+          </div>
+
+          <!-- Karten-Spalte -->
+          <div class="anfahrt__map fade-in" aria-label="Standort auf der Karte">
+            <!--
+              ⚠️ GOOGLE MAPS EMBED — Anleitung:
+              1. maps.google.com aufrufen
+              2. Adresse suchen
+              3. "Teilen" klicken → "Karte einbetten"
+              4. Den <iframe>-Code hier ersetzen
+            -->
+            <div class="map-placeholder" aria-label="Karte wird hier eingebettet">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <p>Google Maps Embed<br>hier einfügen</p>
+              <span class="placeholder-label">⚠️ Vor Veröffentlichung ersetzen</span>
+            </div>
+
+            <!-- Einkommentieren und src anpassen wenn Embed-Link vorhanden: -->
+            <!--
+            <iframe
+              src="https://www.google.com/maps/embed?pb=HIER_DEN_EMBED_CODE_EINFUEGEN"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Standort Musterbetrieb GmbH">
+            </iframe>
+            -->
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4 — KONTAKT
+         ============================================================ -->
+    <section class="kontakt" id="kontakt" aria-labelledby="kontakt-title">
+      <div class="container">
+        <div class="kontakt__inner">
+
+          <!-- Linke Spalte: Intro + Direktkontakt -->
+          <div class="kontakt__intro fade-in">
+            <span class="section-label">Kontakt</span>
+            <h2 id="kontakt-title">Sprechen wir.</h2>
+            <p>
+              Kurze Ansprache: Wie läuft der erste Kontakt ab? Was passiert nach der Anfrage?
+              Schafft Vertrauen und nimmt die Hemmschwelle.
+            </p>
+
+            <div class="kontakt__channels" aria-label="Kontaktmöglichkeiten">
+              <div class="channel-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                <!-- Telefonnummer anpassen -->
+                <a href="tel:+49XXXXXXXXX">+49 XXX XXXXXXX</a>
+              </div>
+              <div class="channel-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <!-- E-Mail anpassen -->
+                <a href="mailto:info@musterbetrieb.de">info@musterbetrieb.de</a>
+              </div>
+              <div class="channel-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Musterstraße 1, 00000 Musterstadt</span>
+              </div>
+            </div>
+
+            <!-- Anruf-CTA Block -->
+            <div class="phone-cta-block">
+              <p>Lieber direkt sprechen?</p>
+              <!-- Telefonnummer anpassen -->
+              <a href="tel:+49XXXXXXXXX" class="btn btn-phone">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                Jetzt anrufen
+              </a>
+            </div>
+          </div>
+
+          <!-- Rechte Spalte: Formular -->
+          <div class="fade-in">
+            <div class="contact-form">
+              <h3>Nachricht senden</h3>
+
+              <!--
+                Formular-Backend-Hinweis:
+                Für reines HTML → Formspree.io (kostenlos bis 50 Nachrichten/Monat)
+                action="https://formspree.io/f/XXXXXXXX" method="POST"
+                Im Framer-Template: Framer Forms verwenden
+              -->
+              <form id="contactForm" novalidate>
+
+                <!-- Honeypot Spam-Schutz — bitte stehen lassen -->
+                <div class="honeypot" aria-hidden="true">
+                  <label for="website">Website leer lassen</label>
+                  <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="form-group required">
+                  <label for="name">Ihr Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Max Mustermann"
+                    required
+                    autocomplete="name"
+                  />
+                </div>
+
+                <div class="form-group required">
+                  <label for="email">E-Mail-Adresse</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="max@beispiel.de"
+                    required
+                    autocomplete="email"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">Telefon (optional)</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="+49 XXX XXXXXXX"
+                    autocomplete="tel"
+                  />
+                </div>
+
+                <div class="form-group required">
+                  <label for="message">Ihre Nachricht</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Worum geht es? Beschreiben Sie kurz Ihr Anliegen."
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary form-submit">
+                  Nachricht senden
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+
+                <p class="form-note">
+                  Pflichtfelder sind mit * markiert. Ihre Daten werden
+                  ausschließlich zur Bearbeitung Ihrer Anfrage verwendet.
+                  Weitere Informationen in unserer
+                  <a href="#datenschutz" style="text-decoration:underline;">Datenschutzerklärung</a>.
+                </p>
+
+                <div class="form-success" id="formSuccess" role="alert">
+                  ✓ Vielen Dank! Wir melden uns schnellstmöglich bei Ihnen.
+                </div>
+
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+
+        <span class="footer__brand">Musterbetrieb GmbH</span>
+
+        <ul class="footer__links" role="list">
+          <!-- Impressum und Datenschutz sind in Deutschland Pflicht -->
+          <li><a href="/impressum" id="impressum">Impressum</a></li>
+          <li><a href="/datenschutz" id="datenschutz">Datenschutz</a></li>
+          <!--
+          Optional:
+          <li><a href="/agb">AGB</a></li>
+          -->
+        </ul>
+
+        <p class="footer__copy">&copy; <span id="year"></span> Musterbetrieb GmbH</p>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+    // --- Navbar Scroll-Shadow ---
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // --- Mobile Menu ---
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuClose  = document.getElementById('menuClose');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    menuClose.addEventListener('click', closeMobileMenu);
+
+    // Schließen bei Escape
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileMenu();
+    });
+
+    // --- Heutiger Tag in Öffnungszeiten hervorheben ---
+    const today = new Date().getDay(); // 0=Sonntag, 1=Montag, ...
+    document.querySelectorAll('.oz-row').forEach(row => {
+      if (parseInt(row.dataset.day) === today) {
+        row.classList.add('today');
+      }
+    });
+
+    // --- Scroll Fade-in (IntersectionObserver) ---
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // --- Formular Demo-Handling (ohne Backend) ---
+    // In Produktion: Formspree action-URL ins <form> tag eintragen
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Honeypot prüfen
+      if (document.getElementById('website').value !== '') return;
+
+      // Einfache Validierung
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Bitte füllen Sie alle Pflichtfelder aus.');
+        return;
+      }
+
+      // Erfolg-Meldung zeigen (Demo — in Prod: Formspree übernimmt das)
+      document.getElementById('formSuccess').style.display = 'block';
+      this.reset();
+    });
+
+    // --- Footer Jahr automatisch ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

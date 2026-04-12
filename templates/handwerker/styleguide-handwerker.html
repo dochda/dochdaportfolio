@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Guide – Handwerker & Monteure · Digitaler Neustart</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       STYLEGUIDE — HANDWERKER / MONTEURE / GEWERBETREIBENDE
+       Digitaler Neustart · Dominik C. Daniels
+
+       VERWENDUNG:
+       Diesen :root-Block in das Template (digitaler-neustart-template.html)
+       kopieren und den bestehenden :root ersetzen.
+       Font-Import ebenfalls im <head> tauschen.
+       ============================================================ */
+
+    :root {
+
+      /* ----------------------------------------------------------
+         FARBEN — Flat, kein Gradient
+         ---------------------------------------------------------- */
+
+      /* Hintergründe */
+      --color-bg:           #FAFAF8;           /* Warmes Off-White */
+      --color-surface:      #FFFFFF;
+      --color-surface-alt:  #FFF4EC;           /* Orange-Tinted Section */
+      --color-surface-dark: #1C1C1A;           /* Dunkel für Footer / CTA */
+
+      /* Text */
+      --color-text:         #1C1C1A;           /* Warmes Fast-Schwarz */
+      --color-text-muted:   #6B6560;           /* Warmes Grau */
+      --color-text-light:   #A8A39E;           /* Labels, Placeholder */
+      --color-text-on-accent: #FFFFFF;         /* Text auf orangem Hintergrund */
+
+      /* Akzent — Flaches Orange, kein Gradient */
+      --color-accent:       #F07030;           /* Haupt-Orange */
+      --color-accent-hover: #D95E20;           /* Dunkler für Hover */
+      --color-accent-light: #FFF4EC;           /* Heller Hintergrund-Tint */
+      --color-accent-muted: #F8C4A8;           /* Dezente Akzent-Border */
+
+      /* KEIN Gradient — flat buttons only */
+      --gradient-accent:    none;
+
+      /* Sekundärfarbe — Anthrazit für Kontrast & Struktur */
+      --color-secondary:    #2E2E2C;
+      --color-secondary-hover: #444440;
+
+      /* Ränder & Schatten */
+      --color-border:       #E8E4DF;           /* Warmes Hellgrau */
+      --color-border-focus: #F07030;
+
+      --shadow-sm:  0 1px 4px rgba(28,28,26,0.07);
+      --shadow-md:  0 4px 16px rgba(28,28,26,0.09);
+      --shadow-lg:  0 8px 32px rgba(28,28,26,0.12);
+      --shadow-btn: 0 4px 12px rgba(240,112,48,0.30);
+
+      /* ----------------------------------------------------------
+         TYPOGRAFIE — Montserrat durchgehend
+         ---------------------------------------------------------- */
+
+      /* Alles Montserrat — Gewicht macht den Unterschied */
+      --font-display: 'Montserrat', system-ui, sans-serif;
+      --font-body:    'Montserrat', system-ui, sans-serif;
+      --font-ui:      'Montserrat', system-ui, sans-serif;
+
+      /* Gewichte */
+      --weight-regular: 400;
+      --weight-medium:  500;
+      --weight-semi:    600;
+      --weight-bold:    700;
+      --weight-black:   800;   /* Headlines */
+      --weight-extra:   900;   /* Hero nur */
+
+      /* Zeilenhöhen */
+      --leading-tight:   1.15;  /* Headlines tight & wuchtig */
+      --leading-snug:    1.35;
+      --leading-normal:  1.7;   /* Fließtext luftig */
+      --leading-relaxed: 1.85;  /* Lead-Text sehr offen */
+
+      /* Letter-Spacing */
+      --tracking-tight:  -0.03em;  /* Große Headlines */
+      --tracking-normal:  0;
+      --tracking-wide:    0.06em;  /* Labels, Badges */
+      --tracking-wider:   0.12em;  /* Eyebrow */
+
+      /* ----------------------------------------------------------
+         LAYOUT
+         ---------------------------------------------------------- */
+      --radius-sm:   3px;       /* Eckiger als Arzt — handwerklich */
+      --radius-md:   8px;
+      --radius-lg:   14px;
+      --radius-xl:   22px;
+      --radius-pill: 999px;
+
+      --max-width:   1100px;
+      --section-gap: 96px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: #F0EFED;
+      font-family: var(--font-body);
+      font-weight: var(--weight-regular);
+      color: var(--color-text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: var(--weight-black);
+      line-height: var(--leading-tight);
+      letter-spacing: var(--tracking-tight);
+    }
+
+    /* ============================================================
+       GUIDE LAYOUT
+       ============================================================ */
+    .guide-header {
+      background: var(--color-surface-dark);
+      padding: 48px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Orange Akzentlinie oben */
+    .guide-header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--color-accent);
+    }
+
+    .guide-header__label {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: var(--weight-semi);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 14px;
+    }
+
+    .guide-header h1 {
+      font-family: var(--font-display);
+      font-weight: var(--weight-extra);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: #FFFFFF;
+      letter-spacing: var(--tracking-tight);
+      margin-bottom: 10px;
+      line-height: 1.1;
+    }
+
+    .guide-header h1 span {
+      color: var(--color-accent);
+    }
+
+    .guide-header p {
+      font-size: 0.95rem;
+      font-weight: var(--weight-regular);
+      color: rgba(255,255,255,0.5);
+      line-height: var(--leading-normal);
+    }
+
+    .guide-wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .guide-section {
+      background: #fff;
+      padding: 40px;
+      margin: 28px auto;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-section + .guide-section { margin-top: 0; border-top: 1px solid #EEECE9; border-radius: 0; }
+    .guide-section:first-of-type { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+    .guide-section:last-of-type  { border-radius: 0 0 var(--radius-lg) var(--radius-lg); margin-bottom: 48px; }
+
+    .guide-label {
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: var(--weight-bold);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: #B0ABA6;
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #EEECE9;
+    }
+
+    /* Token-Rows */
+    .token-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid #F4F2F0;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+    }
+
+    .token-row:last-child { border-bottom: none; }
+
+    .token-swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(0,0,0,0.07);
+      flex-shrink: 0;
+    }
+
+    .token-name  { font-weight: var(--weight-semi); color: var(--color-text); min-width: 210px; }
+    .token-value { color: var(--color-text-muted); font-family: 'Courier New', monospace; font-size: 0.77rem; }
+    .token-use   { color: #B0ABA6; font-size: 0.75rem; margin-left: auto; text-align: right; }
+
+    /* ============================================================
+       KOMPONENTEN
+       ============================================================ */
+
+    /* --- Buttons --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-ui);
+      font-weight: var(--weight-bold);
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      border-radius: var(--radius-md);   /* Eckiger als Arzt */
+      padding: 14px 28px;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
+      text-decoration: none;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .btn-primary {
+      background: var(--color-accent);
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(240,112,48,0.38);
+    }
+
+    .btn-secondary {
+      background: var(--color-surface-dark);
+      color: #fff;
+    }
+
+    .btn-secondary:hover {
+      background: #333330;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-text);
+      border: 2px solid var(--color-border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--color-accent);
+      color: var(--color-accent);
+    }
+
+    .btn-phone {
+      background: var(--color-accent);
+      color: #fff;
+      font-size: 1rem;
+      padding: 18px 36px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-btn);
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-phone:hover {
+      background: var(--color-accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    /* --- Badges --- */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: var(--weight-bold);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);   /* Kein Pill — eckiger */
+    }
+
+    .badge-accent {
+      background: var(--color-accent-light);
+      color: var(--color-accent);
+      border: 1.5px solid var(--color-accent-muted);
+    }
+
+    .badge-dark {
+      background: var(--color-surface-dark);
+      color: #fff;
+    }
+
+    .badge-muted {
+      background: #F0EFED;
+      color: var(--color-text-muted);
+    }
+
+    /* --- Typography Scale --- */
+    .type-row {
+      padding: 16px 0;
+      border-bottom: 1px solid #F4F2F0;
+    }
+
+    .type-row:last-child { border-bottom: none; }
+
+    .type-label {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: var(--weight-bold);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-wider);
+      color: #C0BBB6;
+      margin-bottom: 6px;
+    }
+
+    .t-hero {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5.5vw, 4rem);
+      font-weight: var(--weight-extra);
+      color: var(--color-text);
+      line-height: var(--leading-tight);
+      letter-spacing: var(--tracking-tight);
+    }
+
+    .t-hero span { color: var(--color-accent); }
+
+    .t-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: var(--weight-black);
+      color: var(--color-text);
+      line-height: var(--leading-snug);
+      letter-spacing: var(--tracking-tight);
+    }
+
+    .t-h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: var(--weight-bold);
+      color: var(--color-text);
+      letter-spacing: -0.01em;
+    }
+
+    .t-lead {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      font-weight: var(--weight-regular);
+      color: var(--color-text-muted);
+      line-height: var(--leading-relaxed);
+    }
+
+    .t-body {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: var(--weight-regular);
+      color: var(--color-text);
+      line-height: var(--leading-normal);
+    }
+
+    .t-small {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: var(--weight-regular);
+      color: var(--color-text-muted);
+      line-height: var(--leading-normal);
+    }
+
+    .t-label-ui {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: var(--weight-bold);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    /* --- Navbar --- */
+    .nav-preview {
+      background: var(--color-surface-dark);
+      border-radius: var(--radius-lg);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    /* Linke Akzentlinie als Eyecatcher */
+    .nav-preview__logo {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: var(--weight-black);
+      color: #fff;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-preview__logo::before {
+      content: '';
+      width: 4px;
+      height: 22px;
+      background: var(--color-accent);
+      border-radius: 2px;
+    }
+
+    .nav-preview__links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-preview__links a {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: var(--weight-semi);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-preview__links a:hover { color: var(--color-accent); }
+
+    /* --- Hero Preview --- */
+    .hero-preview {
+      background: var(--color-bg);
+      border-radius: var(--radius-lg);
+      padding: 56px 48px;
+      border: 1px solid var(--color-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Oranges Akzentrechteck dekorativ */
+    .hero-preview::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 6px;
+      height: 100%;
+      background: var(--color-accent);
+    }
+
+    .hero-preview .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-accent-light);
+      color: var(--color-accent);
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: var(--weight-bold);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--color-accent-muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-preview h2 {
+      font-family: var(--font-display);
+      font-weight: var(--weight-extra);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--color-text);
+      margin-bottom: 16px;
+      letter-spacing: var(--tracking-tight);
+      max-width: 500px;
+      line-height: 1.1;
+    }
+
+    .hero-preview h2 span { color: var(--color-accent); }
+
+    .hero-preview p {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: var(--weight-regular);
+      color: var(--color-text-muted);
+      margin-bottom: 32px;
+      max-width: 440px;
+      line-height: var(--leading-relaxed);
+    }
+
+    .hero-preview .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .trust-strip {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: var(--weight-medium);
+      color: var(--color-text-muted);
+    }
+
+    .trust-item svg { color: var(--color-accent); flex-shrink: 0; }
+
+    /* --- Leistungskarten --- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--color-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      transition: border-color 0.15s, box-shadow 0.2s, transform 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0;
+      height: 3px;
+      background: var(--color-accent);
+      transition: width 0.25s;
+    }
+
+    .card:hover {
+      border-color: var(--color-accent-muted);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .card:hover::after { width: 100%; }
+
+    .card__icon {
+      width: 46px;
+      height: 46px;
+      background: var(--color-accent-light);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent);
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      font-weight: var(--weight-bold);
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      line-height: var(--leading-normal);
+      font-weight: var(--weight-regular);
+    }
+
+    /* --- Öffnungszeiten --- */
+    .oz-preview {
+      background: var(--color-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .oz-preview h3 {
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: var(--weight-bold);
+      letter-spacing: var(--tracking-wider);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 18px;
+    }
+
+    .oz-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--color-border);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: var(--weight-medium);
+    }
+
+    .oz-row:last-child { border-bottom: none; }
+    .oz-row.today .day  { color: var(--color-accent); font-weight: var(--weight-bold); }
+    .oz-row.today .time { color: var(--color-accent); font-weight: var(--weight-bold); }
+    .oz-row.closed .time { color: #B0ABA6; font-weight: var(--weight-regular); }
+
+    /* --- Anruf CTA Block --- */
+    .phone-cta-block {
+      background: var(--color-surface-dark);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Orange Akzentlinie oben */
+    .phone-cta-block::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--color-accent);
+    }
+
+    .phone-cta-block p {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: var(--weight-semi);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      margin-bottom: 18px;
+    }
+
+    /* --- Formular --- */
+    .form-preview {
+      background: var(--color-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      max-width: 480px;
+    }
+
+    .form-preview h3 {
+      font-family: var(--font-display);
+      font-weight: var(--weight-black);
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 0.68rem;
+      font-weight: var(--weight-bold);
+      letter-spacing: var(--tracking-wide);
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: #fff;
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: var(--weight-medium);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--color-accent);
+      box-shadow: 0 0 0 3px rgba(240,112,48,0.12);
+    }
+
+    .form-group textarea { min-height: 100px; resize: vertical; }
+
+    /* --- Footer --- */
+    .footer-preview {
+      background: var(--color-surface-dark);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer-preview::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--color-accent);
+    }
+
+    .footer-preview__brand {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: var(--weight-black);
+      color: #fff;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-preview__brand::before {
+      content: '';
+      width: 3px;
+      height: 18px;
+      background: var(--color-accent);
+      border-radius: 2px;
+    }
+
+    .footer-preview__links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-preview__links a {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: var(--weight-semi);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+    }
+
+    .footer-preview__copy {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* --- Code Block --- */
+    .code-block {
+      background: #131311;
+      color: #D4C9BF;
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.77rem;
+      line-height: 1.75;
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+
+    .code-block .comment  { color: #5A5550; }
+    .code-block .property { color: #F0A070; }
+    .code-block .value    { color: #A8D8A0; }
+
+    /* --- Hinweis-Box --- */
+    .info-box {
+      background: var(--color-accent-light);
+      border: 1.5px solid var(--color-accent-muted);
+      border-left: 4px solid var(--color-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 0.83rem;
+      font-weight: var(--weight-medium);
+      color: var(--color-text-muted);
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .info-box strong { color: var(--color-accent); font-weight: var(--weight-bold); }
+
+    hr.divider { border: none; border-top: 1px solid #EEECE9; margin: 28px 0; }
+
+    @media (max-width: 600px) {
+      .guide-section { padding: 24px 18px; }
+      .hero-preview { padding: 36px 28px; }
+      .nav-preview__links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="guide-header">
+    <p class="guide-header__label">Digitaler Neustart · Dominik C. Daniels</p>
+    <h1>Design Guide<br><span>Handwerker</span> &amp; Monteure</h1>
+    <p>Typografie, Farben, Komponenten — für Elektriker, Schreiner, Installateure, Maler &amp; lokale Gewerbetreibende</p>
+  </div>
+
+  <div class="guide-wrapper">
+
+    <!-- ============================================================
+         1. FARBEN
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">01 — Farben</p>
+
+      <div class="info-box">
+        <strong>Flat only.</strong> Keine Gradienten — alle Buttons und Flächen sind einfarbig. Das wirkt bodenständig, direkt und ehrlich. Gradienten passen zum Arzt-Guide, nicht hierher.
+      </div>
+
+      <div class="token-row">
+        <div class="token-swatch" style="background: #FAFAF8; border: 2px solid #e0e0dc;"></div>
+        <span class="token-name">--color-bg</span>
+        <span class="token-value">#FAFAF8</span>
+        <span class="token-use">Seitenhintergrund — warmes Off-White</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #FFFFFF; border: 2px solid #e0e0dc;"></div>
+        <span class="token-name">--color-surface</span>
+        <span class="token-value">#FFFFFF</span>
+        <span class="token-use">Karten, Formulare, Navbar</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #FFF4EC;"></div>
+        <span class="token-name">--color-surface-alt</span>
+        <span class="token-value">#FFF4EC</span>
+        <span class="token-use">Alternativ-Sections, Badge-Hintergrund</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #1C1C1A;"></div>
+        <span class="token-name">--color-surface-dark</span>
+        <span class="token-value">#1C1C1A</span>
+        <span class="token-use">Navbar, Footer, dunkle CTA-Blöcke</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #F07030;"></div>
+        <span class="token-name">--color-accent</span>
+        <span class="token-value">#F07030</span>
+        <span class="token-use">Buttons, Icons, Fokus, Akzentlinien</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #D95E20;"></div>
+        <span class="token-name">--color-accent-hover</span>
+        <span class="token-value">#D95E20</span>
+        <span class="token-use">Button Hover-State</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #FFF4EC;"></div>
+        <span class="token-name">--color-accent-light</span>
+        <span class="token-value">#FFF4EC</span>
+        <span class="token-use">Dezente Orange-Hintergründe, Badges</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #1C1C1A;"></div>
+        <span class="token-name">--color-secondary</span>
+        <span class="token-value">#1C1C1A</span>
+        <span class="token-use">Sekundär-Button, starke Kontrast-Elemente</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #1C1C1A;"></div>
+        <span class="token-name">--color-text</span>
+        <span class="token-value">#1C1C1A</span>
+        <span class="token-use">Überschriften, Primärtext</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #6B6560;"></div>
+        <span class="token-name">--color-text-muted</span>
+        <span class="token-value">#6B6560</span>
+        <span class="token-use">Fließtext, Beschreibungen, Öffnungszeiten</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #E8E4DF;"></div>
+        <span class="token-name">--color-border</span>
+        <span class="token-value">#E8E4DF</span>
+        <span class="token-use">Karten-Ränder, Trennlinien, Input-Felder</span>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         2. TYPOGRAFIE
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">02 — Typografie</p>
+
+      <div class="info-box">
+        <strong>Montserrat durchgehend.</strong> Das Gewicht macht den Unterschied: Headlines 800–900 (wuchtig, klar), Fließtext 400 mit großzügigem Line-Height (luftig, gut lesbar). Kein Serif, keine zweite Schrift.
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 32px;">
+        <div>
+          <p style="font-family: 'Montserrat'; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #C0BBB6; margin-bottom: 12px;">Headline — Montserrat 800–900</p>
+          <p style="font-family: 'Montserrat'; font-size: 2rem; font-weight: 900; color: #1C1C1A; line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 6px;">Schnell.<br><span style="color: #F07030;">Zuverlässig.</span><br>Vor Ort.</p>
+          <p style="font-family: 'Montserrat'; font-size: 0.72rem; color: #C0BBB6; font-weight: 500;">Schwarz · Eng · Klar · Direkt</p>
+        </div>
+        <div>
+          <p style="font-family: 'Montserrat'; font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #C0BBB6; margin-bottom: 12px;">Fließtext — Montserrat 400</p>
+          <p style="font-family: 'Montserrat'; font-size: 0.95rem; font-weight: 400; color: #6B6560; line-height: 1.85; margin-bottom: 6px;">Wir sind in Musterstadt und Umgebung für Sie da. Schnelle Reaktionszeiten, faire Preise und saubere Arbeit – das ist unser Versprechen.</p>
+          <p style="font-family: 'Montserrat'; font-size: 0.72rem; color: #C0BBB6; font-weight: 500;">Regular · Luftig · Lesbar</p>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="type-row">
+        <div class="type-label">Hero · Montserrat 900 · clamp(2.2rem → 4rem) · tracking -0.03em</div>
+        <div class="t-hero">Ihr Elektriker<br>in <span>Musterstadt</span></div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">H2 · Montserrat 800 · clamp(1.5rem → 2.2rem)</div>
+        <div class="t-h2">Unsere Leistungen</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">H3 · Montserrat 700 · 1.15rem</div>
+        <div class="t-h3">Elektroinstallation</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">Lead · Montserrat 400 · 1.05rem · line-height 1.85</div>
+        <div class="t-lead">Schnell, zuverlässig und mit jahrelanger Erfahrung. Wir lösen Ihr Problem – beim ersten Besuch.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">Body · Montserrat 400 · 0.95rem · line-height 1.7</div>
+        <div class="t-body">Unser Team ist montags bis freitags für Sie erreichbar. Bei dringenden Fällen sind wir auch am Wochenende vor Ort.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">Small · Montserrat 400 · 0.82rem</div>
+        <div class="t-small">Alle Preise inkl. MwSt. Kostenlose Erstbesichtigung im Umkreis von 30 km.</div>
+      </div>
+      <div class="type-row">
+        <div class="type-label">Label / Eyebrow · Montserrat 700 · 0.7rem · uppercase · tracking 0.12em</div>
+        <div class="t-label-ui">Was wir anbieten</div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         3. BUTTONS & BADGES
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">03 — Buttons &amp; Badges</p>
+
+      <div class="info-box">
+        <strong>Eckig statt Pill.</strong> border-radius: 8px — nicht rund wie beim Arzt-Guide. Großbuchstaben (uppercase) + letter-spacing geben den Buttons Struktur und Klarheit.
+      </div>
+
+      <div class="btn-row">
+        <a href="#" class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Jetzt anfragen
+        </a>
+        <a href="#" class="btn btn-secondary">Mehr erfahren</a>
+        <a href="#" class="btn btn-ghost">Leistungen</a>
+      </div>
+
+      <div class="btn-row" style="margin-top: 14px;">
+        <span class="badge badge-accent">Kostenloser Kostenvoranschlag</span>
+        <span class="badge badge-dark">Notdienst 24/7</span>
+        <span class="badge badge-muted">Seit 1998</span>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         4. NAVBAR
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">04 — Navbar</p>
+
+      <nav class="nav-preview" aria-label="Vorschau Navbar">
+        <span class="nav-preview__logo">Musterbetrieb GmbH</span>
+        <ul class="nav-preview__links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Leistungen</a></li>
+          <li><a href="#">Anfahrt</a></li>
+          <li><a href="#">Kontakt</a></li>
+        </ul>
+        <a href="#" class="btn btn-primary" style="font-size: 0.75rem; padding: 10px 20px;">Anfragen</a>
+      </nav>
+      <p style="font-family: var(--font-ui); font-size: 0.72rem; color: #B0ABA6; margin-top: 12px; font-weight: 500;">Dunkel · Sticky · Oranges Logo-Akzent links · Links uppercase</p>
+    </div>
+
+    <!-- ============================================================
+         5. HERO
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">05 — Hero Section</p>
+
+      <div class="hero-preview">
+        <span class="eyebrow">Ihr Elektriker · Musterstadt</span>
+        <h2>Schnell. Sauber.<br><span>Vor Ort.</span></h2>
+        <p>Klarer Satz was der Betrieb macht, für wen und wo. Keine Adjektiv-Listen — konkrete Aussage.</p>
+        <div class="actions">
+          <a href="#" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Jetzt anfragen
+          </a>
+          <a href="#" class="btn btn-secondary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Anrufen
+          </a>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span>4,8 Sterne · Google</span>
+          </div>
+          <div class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Meisterbetrieb</span>
+          </div>
+          <div class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span>Reaktionszeit unter 24h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         6. LEISTUNGSKARTEN
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">06 — Leistungskarten</p>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3>Elektroinstallation</h3>
+          <p>Neuinstallation, Erweiterung und Reparatur – sauber und normgerecht ausgeführt.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+          </div>
+          <h3>Störungsdienst</h3>
+          <p>Schnelle Hilfe bei Ausfällen und Defekten. Werktags meist noch am selben Tag.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Smart Home</h3>
+          <p>Planung und Installation von Steuerungssystemen für Licht, Heizung und Sicherheit.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         7. ÖFFNUNGSZEITEN + CTA
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">07 — Öffnungszeiten &amp; Anruf-CTA</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start;">
+        <div class="oz-preview">
+          <h3>Öffnungszeiten</h3>
+          <div class="oz-row today"><span class="day">Montag</span><span class="time">07:00 – 17:00</span></div>
+          <div class="oz-row"><span class="day">Dienstag</span><span class="time">07:00 – 17:00</span></div>
+          <div class="oz-row"><span class="day">Mittwoch</span><span class="time">07:00 – 17:00</span></div>
+          <div class="oz-row"><span class="day">Donnerstag</span><span class="time">07:00 – 17:00</span></div>
+          <div class="oz-row"><span class="day">Freitag</span><span class="time">07:00 – 15:00</span></div>
+          <div class="oz-row closed"><span class="day">Samstag</span><span class="time">Nur Notdienst</span></div>
+          <div class="oz-row closed"><span class="day">Sonntag</span><span class="time">Geschlossen</span></div>
+        </div>
+
+        <div class="phone-cta-block">
+          <p>Direkt erreichbar</p>
+          <a href="tel:+49XXXXXXXXX" class="btn btn-phone">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Jetzt anrufen
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         8. FORMULAR
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">08 — Kontaktformular</p>
+
+      <div class="form-preview">
+        <h3>Anfrage senden</h3>
+        <div class="form-group">
+          <label>Ihr Name *</label>
+          <input type="text" placeholder="Max Mustermann" />
+        </div>
+        <div class="form-group">
+          <label>E-Mail *</label>
+          <input type="email" placeholder="max@beispiel.de" />
+        </div>
+        <div class="form-group">
+          <label>Was können wir für Sie tun? *</label>
+          <textarea placeholder="Kurze Beschreibung des Auftrags oder Problems."></textarea>
+        </div>
+        <a href="#" class="btn btn-primary" style="width: 100%; justify-content: center;">
+          Anfrage senden
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         9. FOOTER
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">09 — Footer</p>
+
+      <div class="footer-preview">
+        <span class="footer-preview__brand">Musterbetrieb GmbH</span>
+        <ul class="footer-preview__links">
+          <li><a href="#">Impressum</a></li>
+          <li><a href="#">Datenschutz</a></li>
+        </ul>
+        <p class="footer-preview__copy">&copy; 2025 Musterbetrieb GmbH</p>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         10. UNTERSCHIEDE ZUM ARZT-GUIDE
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">10 — Arzt vs. Handwerker auf einen Blick</p>
+
+      <table style="width: 100%; border-collapse: collapse; font-family: var(--font-ui); font-size: 0.82rem;">
+        <thead>
+          <tr style="border-bottom: 2px solid #E8E4DF;">
+            <th style="text-align: left; padding: 10px 12px; color: #A8A39E; font-weight: 700; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; width: 28%;"></th>
+            <th style="text-align: left; padding: 10px 12px; color: #0096B7; font-weight: 700; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em;">Arzt / Praxis</th>
+            <th style="text-align: left; padding: 10px 12px; color: #F07030; font-weight: 700; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em;">Handwerker</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom: 1px solid #F0EFED;">
+            <td style="padding: 10px 12px; color: #A8A39E; font-weight: 600;">Hintergrund</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Reines Weiß #FFFFFF</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Warmes Off-White #FAFAF8</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #F0EFED;">
+            <td style="padding: 10px 12px; color: #A8A39E; font-weight: 600;">Akzentfarbe</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Türkis #00B4D8 → #0077B6</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Orange #F07030 (flat)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #F0EFED;">
+            <td style="padding: 10px 12px; color: #A8A39E; font-weight: 600;">Gradient</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Ja — vertikal 180°</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Nein — flat only</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #F0EFED;">
+            <td style="padding: 10px 12px; color: #A8A39E; font-weight: 600;">Headline-Font</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Lora (Serif)</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Montserrat 800–900</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #F0EFED;">
+            <td style="padding: 10px 12px; color: #A8A39E; font-weight: 600;">Fließtext-Font</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Poppins 400</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Montserrat 400</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #F0EFED;">
+            <td style="padding: 10px 12px; color: #A8A39E; font-weight: 600;">Button-Form</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Pill (999px radius)</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Eckig (8px radius)</td>
+          </tr>
+          <tr style="border-bottom: 1px solid #F0EFED;">
+            <td style="padding: 10px 12px; color: #A8A39E; font-weight: 600;">Navbar</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Hell, Backdrop-blur</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Dunkel Anthrazit</td>
+          </tr>
+          <tr>
+            <td style="padding: 10px 12px; color: #A8A39E; font-weight: 600;">Ton &amp; Gefühl</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Vertrauen, Wärme, Kompetenz</td>
+            <td style="padding: 10px 12px; color: #1C1C1A;">Direkt, ehrlich, bodenständig</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ============================================================
+         11. CSS-SNIPPET
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">11 — CSS-Variablen zum Einfügen ins Template</p>
+      <p style="font-family: var(--font-ui); font-size: 0.83rem; font-weight: 500; color: var(--color-text-muted); margin-bottom: 8px;">
+        Den folgenden Block in <code style="background: #F0EFED; padding: 2px 7px; border-radius: 3px;">digitaler-neustart-template.html</code> als :root einfügen und den bestehenden :root ersetzen.
+      </p>
+      <div class="code-block">
+<span class="comment">/* ── STYLEGUIDE: HANDWERKER / MONTEURE ────────────────── */</span>
+<span class="property">:root</span> {
+  <span class="comment">/* Hintergründe */</span>
+  <span class="property">--color-bg</span>:            <span class="value">#FAFAF8</span>;
+  <span class="property">--color-surface</span>:        <span class="value">#FFFFFF</span>;
+  <span class="property">--color-surface-alt</span>:    <span class="value">#FFF4EC</span>;
+  <span class="property">--color-surface-dark</span>:   <span class="value">#1C1C1A</span>;
+
+  <span class="comment">/* Text */</span>
+  <span class="property">--color-text</span>:           <span class="value">#1C1C1A</span>;
+  <span class="property">--color-text-muted</span>:     <span class="value">#6B6560</span>;
+
+  <span class="comment">/* Akzent — flat, kein Gradient */</span>
+  <span class="property">--color-accent</span>:         <span class="value">#F07030</span>;
+  <span class="property">--color-accent-hover</span>:   <span class="value">#D95E20</span>;
+  <span class="property">--color-accent-light</span>:   <span class="value">#FFF4EC</span>;
+  <span class="property">--color-accent-muted</span>:   <span class="value">#F8C4A8</span>;
+  <span class="property">--color-secondary</span>:      <span class="value">#2E2E2C</span>;
+
+  <span class="comment">/* Ränder & Schatten */</span>
+  <span class="property">--color-border</span>:         <span class="value">#E8E4DF</span>;
+  <span class="property">--color-border-focus</span>:   <span class="value">#F07030</span>;
+  <span class="property">--shadow-btn</span>:  <span class="value">0 4px 12px rgba(240,112,48,0.30)</span>;
+  <span class="property">--shadow-md</span>:   <span class="value">0 4px 16px rgba(28,28,26,0.09)</span>;
+
+  <span class="comment">/* Typografie — Montserrat durchgehend */</span>
+  <span class="property">--font-display</span>:  <span class="value">'Montserrat', system-ui, sans-serif</span>;
+  <span class="property">--font-body</span>:     <span class="value">'Montserrat', system-ui, sans-serif</span>;
+  <span class="property">--font-ui</span>:       <span class="value">'Montserrat', system-ui, sans-serif</span>;
+
+  <span class="comment">/* Layout — eckiger als Arzt */</span>
+  <span class="property">--radius-sm</span>:   <span class="value">3px</span>;
+  <span class="property">--radius-md</span>:   <span class="value">8px</span>;
+  <span class="property">--radius-lg</span>:   <span class="value">14px</span>;
+  <span class="property">--radius-pill</span>: <span class="value">999px</span>;
+  <span class="property">--max-width</span>:   <span class="value">1100px</span>;
+  <span class="property">--section-gap</span>: <span class="value">96px</span>;
+}</div>
+
+      <p style="font-family: var(--font-ui); font-size: 0.72rem; color: #B0ABA6; font-weight: 500; margin-top: 16px;">
+        Google Fonts Import für &lt;head&gt;:<br>
+        <code style="background: #F0EFED; padding: 3px 8px; border-radius: 3px; display: inline-block; margin-top: 6px; font-size: 0.72rem;">https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap</code>
+      </p>
+
+      <p style="font-family: var(--font-ui); font-size: 0.72rem; color: #B0ABA6; font-weight: 500; margin-top: 16px;">
+        Im Template zusätzlich anpassen:<br>
+        – <strong style="color: var(--color-text-muted);">Navbar-Hintergrund</strong> auf <code style="background: #F0EFED; padding: 1px 6px; border-radius: 3px;">var(--color-surface-dark)</code> setzen<br>
+        – <strong style="color: var(--color-text-muted);">Button border-radius</strong> auf <code style="background: #F0EFED; padding: 1px 6px; border-radius: 3px;">var(--radius-md)</code> (statt pill)<br>
+        – <strong style="color: var(--color-text-muted);">h1/h2/h3</strong> font-weight auf <code style="background: #F0EFED; padding: 1px 6px; border-radius: 3px;">800</code> setzen
+      </p>
+    </div>
+
+  </div>
+</body>
+</html>

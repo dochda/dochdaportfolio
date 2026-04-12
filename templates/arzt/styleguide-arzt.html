@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Guide – Arzt / Praxis · Digitaler Neustart</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       ██████╗ ███████╗███████╗██╗ ██████╗ ███╗   ██╗
+       ██╔══██╗██╔════╝██╔════╝██║██╔════╝ ████╗  ██║
+       ██║  ██║█████╗  ███████╗██║██║  ███╗██╔██╗ ██║
+       ██║  ██║██╔══╝  ╚════██║██║██║   ██║██║╚██╗██║
+       ██████╔╝███████╗███████║██║╚██████╔╝██║ ╚████║
+       ╚═════╝ ╚══════╝╚══════╝╚═╝ ╚═════╝ ╚═╝  ╚═══╝
+
+       STYLEGUIDE — ARZT / PRAXIS / THERAPEUT
+       Digitaler Neustart · Dominik C. Daniels
+       ============================================================
+
+       VERWENDUNG:
+       Diesen :root-Block in das Template (digitaler-neustart-template.html)
+       kopieren und den bestehenden :root ersetzen.
+       Font-Import ebenfalls im <head> tauschen.
+       ============================================================ */
+
+    :root {
+
+      /* ----------------------------------------------------------
+         FARBEN
+         ---------------------------------------------------------- */
+
+      /* Hintergründe */
+      --color-bg:           #FFFFFF;           /* Reines Weiß */
+      --color-surface:      #FFFFFF;
+      --color-surface-alt:  #F0F6FF;           /* Hellblau-Tinted Sections */
+
+      /* Text */
+      --color-text:         #0D1B2A;           /* Fast-Schwarz mit leichtem Blau-Unterton */
+      --color-text-muted:   #5A6A7A;           /* Grau-Blau für Subtexte */
+      --color-text-light:   #8FA0B0;           /* Placeholder, Labels */
+
+      /* Akzent — Hellblau → Königsblau */
+      --color-accent-light: #5AACF0;           /* Hellblau */
+      --color-accent:       #1A6FC4;           /* Mittelblau */
+      --color-accent-dark:  #0D4A8C;           /* Königsblau */
+
+      /* Gradient — vertikal Oben→Unten */
+      --gradient-accent: linear-gradient(
+        180deg,
+        #5AACF0 0%,
+        #1A6FC4 55%,
+        #0D4A8C 100%
+      );
+
+      /* Subtiler Hintergrund-Gradient für Hero/Sections */
+      --gradient-surface: linear-gradient(
+        180deg,
+        #EBF4FF 0%,
+        #FFFFFF 100%
+      );
+
+      /* Buttons */
+      --color-cta:          var(--gradient-accent);   /* Wird per background: gesetzt */
+      --color-cta-hover-top: #3D9BE0;
+      --color-cta-hover-bot: #0A3C78;
+
+      /* Ränder & Schatten */
+      --color-border:       #D6E4F5;           /* Hellblau-Grau */
+      --color-border-focus: #1A6FC4;
+
+      --shadow-sm:  0 1px 4px rgba(13,75,140,0.08);
+      --shadow-md:  0 4px 16px rgba(13,75,140,0.10);
+      --shadow-lg:  0 8px 32px rgba(13,75,140,0.13);
+      --shadow-btn: 0 4px 14px rgba(26,111,196,0.35);
+
+      /* ----------------------------------------------------------
+         TYPOGRAFIE
+         ---------------------------------------------------------- */
+
+      /* Überschriften: Lora (Serif) — Autorität, Wärme, Trust */
+      --font-display:  'Lora', Georgia, serif;
+
+      /* UI & Body: Poppins (Geometric Sans) — modern, klar, lesbar */
+      --font-body:     'Poppins', system-ui, sans-serif;
+      --font-ui:       'Poppins', system-ui, sans-serif;
+
+      /* Schriftgrößen */
+      --text-xs:    0.75rem;    /* 12px — Labels, Hinweise */
+      --text-sm:    0.875rem;   /* 14px — Nebentexte, Footer */
+      --text-base:  1rem;       /* 16px — Standard Fließtext */
+      --text-lg:    1.125rem;   /* 18px — Lead-Text, Intro */
+      --text-xl:    1.25rem;    /* 20px — Karten-Titel */
+      --text-2xl:   1.5rem;     /* 24px — Sektions-Untertitel */
+      --text-3xl:   2rem;       /* 32px — Sektions-Titel */
+      --text-4xl:   2.75rem;    /* 44px — Hero-Titel */
+      --text-5xl:   3.5rem;     /* 56px — Hero-Titel XL */
+
+      /* Zeilenhöhen */
+      --leading-tight:  1.2;
+      --leading-snug:   1.4;
+      --leading-normal: 1.65;
+      --leading-relaxed:1.8;
+
+      /* ----------------------------------------------------------
+         ABSTÄNDE & LAYOUT
+         ---------------------------------------------------------- */
+      --space-1:   4px;
+      --space-2:   8px;
+      --space-3:   12px;
+      --space-4:   16px;
+      --space-5:   20px;
+      --space-6:   24px;
+      --space-8:   32px;
+      --space-10:  40px;
+      --space-12:  48px;
+      --space-16:  64px;
+      --space-20:  80px;
+      --space-24:  96px;
+
+      --section-gap:  var(--space-24);
+      --max-width:    1100px;
+      --max-width-sm: 720px;
+
+      /* ----------------------------------------------------------
+         FORMEN
+         ---------------------------------------------------------- */
+      --radius-sm:   4px;
+      --radius-md:   10px;
+      --radius-lg:   18px;
+      --radius-xl:   28px;
+      --radius-pill: 999px;
+    }
+
+    /* ============================================================
+       PREVIEW-SEITE — Nicht ins Template kopieren
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background: #F4F4F4;
+      font-family: var(--font-body);
+      color: var(--color-text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: var(--font-display);
+      line-height: var(--leading-tight);
+    }
+
+    /* Preview-Layout */
+    .guide-header {
+      background: var(--color-accent-dark);
+      color: #fff;
+      padding: 48px 40px;
+    }
+
+    .guide-header__label {
+      font-family: var(--font-ui);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent-light);
+      margin-bottom: 12px;
+    }
+
+    .guide-header h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .guide-header p {
+      font-family: var(--font-ui);
+      font-size: var(--text-base);
+      color: rgba(255,255,255,0.65);
+    }
+
+    .guide-section {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      margin: 32px auto;
+      max-width: 900px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .guide-section + .guide-section {
+      margin-top: 0;
+      border-top: 1px solid #eee;
+      border-radius: 0;
+    }
+
+    .guide-section:first-of-type { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+    .guide-section:last-of-type  { border-radius: 0 0 var(--radius-lg) var(--radius-lg); margin-bottom: 48px; }
+
+    .guide-label {
+      font-family: var(--font-ui);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8FA0B0;
+      margin-bottom: 24px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .token-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 0;
+      border-bottom: 1px solid #F0F0F0;
+      font-family: var(--font-ui);
+      font-size: var(--text-sm);
+    }
+
+    .token-row:last-child { border-bottom: none; }
+
+    .token-swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(0,0,0,0.06);
+      flex-shrink: 0;
+    }
+
+    .token-name  { font-weight: 600; color: var(--color-text); min-width: 200px; }
+    .token-value { color: var(--color-text-muted); font-family: 'Courier New', monospace; font-size: 0.8rem; }
+    .token-use   { color: #8FA0B0; font-size: 0.78rem; margin-left: auto; text-align: right; }
+
+    /* Gradient Swatch */
+    .swatch-gradient {
+      background: var(--gradient-accent);
+    }
+
+    .swatch-surface-alt {
+      background: var(--color-surface-alt);
+    }
+
+    /* ============================================================
+       LIVE-KOMPONENTEN — Ärzte-Styleguide
+       ============================================================ */
+
+    /* --- Buttons --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: var(--text-sm);
+      letter-spacing: 0.01em;
+      border-radius: var(--radius-pill);
+      padding: 14px 28px;
+      cursor: pointer;
+      border: none;
+      transition: filter 0.2s, transform 0.15s, box-shadow 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .btn-primary {
+      background: var(--gradient-accent);
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(26,111,196,0.4);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--color-accent);
+      border: 1.5px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-accent);
+      background: var(--color-surface-alt);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--color-accent);
+      border: 1.5px solid var(--color-accent);
+    }
+
+    .btn-ghost:hover {
+      background: var(--color-surface-alt);
+    }
+
+    .btn-phone {
+      background: var(--gradient-accent);
+      color: #fff;
+      font-size: var(--text-base);
+      padding: 18px 36px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-btn);
+      width: 100%;
+      justify-content: center;
+    }
+
+    .btn-phone:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    /* --- Badges / Tags --- */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-ui);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .badge-accent {
+      background: var(--color-surface-alt);
+      color: var(--color-accent);
+      border: 1px solid var(--color-border);
+    }
+
+    .badge-accent::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-accent-light);
+    }
+
+    .badge-muted {
+      background: #F4F4F4;
+      color: var(--color-text-muted);
+    }
+
+    /* --- Typography Scale --- */
+    .type-row {
+      padding: 14px 0;
+      border-bottom: 1px solid #F0F0F0;
+    }
+
+    .type-row:last-child { border-bottom: none; }
+
+    .type-row .label {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #B0B0B0;
+      margin-bottom: 4px;
+    }
+
+    .t-hero {
+      font-family: var(--font-display);
+      font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
+      font-weight: 700;
+      color: var(--color-text);
+      line-height: var(--leading-tight);
+      letter-spacing: -0.02em;
+    }
+
+    .t-h2 {
+      font-family: var(--font-display);
+      font-size: clamp(var(--text-2xl), 3.5vw, var(--text-3xl));
+      font-weight: 600;
+      color: var(--color-text);
+      line-height: var(--leading-snug);
+    }
+
+    .t-h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .t-lead {
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      font-weight: 400;
+      color: var(--color-text-muted);
+      line-height: var(--leading-relaxed);
+    }
+
+    .t-body {
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      color: var(--color-text);
+      line-height: var(--leading-normal);
+    }
+
+    .t-small {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: var(--leading-normal);
+    }
+
+    .t-label {
+      font-family: var(--font-ui);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+    }
+
+    /* --- Karten --- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--color-accent);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .card__icon {
+      width: 48px;
+      height: 48px;
+      background: var(--color-surface-alt);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent);
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      line-height: var(--leading-relaxed);
+    }
+
+    /* --- Hero-Vorschau --- */
+    .hero-preview {
+      background: var(--gradient-surface);
+      border-radius: var(--radius-lg);
+      padding: 56px 48px;
+      border: 1px solid var(--color-border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-preview::after {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(90,172,240,0.15) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-preview .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-surface-alt);
+      color: var(--color-accent);
+      font-family: var(--font-ui);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border);
+      margin-bottom: 20px;
+    }
+
+    .hero-preview h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--color-text);
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+      max-width: 520px;
+    }
+
+    .hero-preview h2 em {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+
+    .hero-preview p {
+      font-family: var(--font-body);
+      font-size: var(--text-lg);
+      color: var(--color-text-muted);
+      margin-bottom: 32px;
+      max-width: 460px;
+      line-height: var(--leading-relaxed);
+    }
+
+    .hero-preview .actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* --- Formular-Preview --- */
+    .form-preview {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      max-width: 480px;
+    }
+
+    .form-preview h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: #fff;
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--color-border-focus);
+      box-shadow: 0 0 0 3px rgba(26,111,196,0.12);
+    }
+
+    .form-group textarea { min-height: 100px; resize: vertical; }
+
+    /* --- Navbar Preview --- */
+    .nav-preview {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-preview__logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .nav-preview__links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-preview__links a {
+      font-family: var(--font-ui);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .nav-preview__links a:hover { color: var(--color-accent); }
+
+    /* --- Öffnungszeiten --- */
+    .oz-preview {
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .oz-preview h3 {
+      font-family: var(--font-ui);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 16px;
+    }
+
+    .oz-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--color-border);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+    }
+
+    .oz-row:last-child { border-bottom: none; }
+    .oz-row.today .day  { color: var(--color-accent); font-weight: 600; }
+    .oz-row.today .time { color: var(--color-accent); font-weight: 600; }
+    .oz-row.closed .time { color: #C0392B; }
+
+    /* --- Trust-Badges --- */
+    .trust-strip {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+    }
+
+    .trust-item svg { color: var(--color-accent); flex-shrink: 0; }
+
+    /* --- Anruf-CTA-Block --- */
+    .phone-cta-block {
+      background: var(--gradient-accent);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .phone-cta-block p {
+      font-family: var(--font-ui);
+      font-size: var(--text-sm);
+      opacity: 0.85;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    .phone-cta-block .btn-phone {
+      background: rgba(255,255,255,0.18);
+      border: 1.5px solid rgba(255,255,255,0.45);
+      backdrop-filter: blur(4px);
+      font-size: var(--text-base);
+    }
+
+    .phone-cta-block .btn-phone:hover {
+      background: rgba(255,255,255,0.28);
+    }
+
+    /* --- Footer-Preview --- */
+    .footer-preview {
+      background: var(--color-text);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-preview__brand {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .footer-preview__links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer-preview__links a {
+      font-family: var(--font-ui);
+      font-size: var(--text-xs);
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+    }
+
+    .footer-preview__copy {
+      font-family: var(--font-ui);
+      font-size: var(--text-xs);
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* --- Trennlinie --- */
+    .divider {
+      border: none;
+      border-top: 1px solid #eee;
+      margin: 32px 0;
+    }
+
+    /* --- Code-Block --- */
+    .code-block {
+      background: #0D1B2A;
+      color: #A8D4FF;
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.78rem;
+      line-height: 1.7;
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+
+    .code-block .comment { color: #546E8A; }
+    .code-block .property { color: #7EC8E3; }
+    .code-block .value { color: #C8E6C9; }
+
+    @media (max-width: 600px) {
+      .guide-section { padding: 28px 20px; }
+      .hero-preview { padding: 36px 24px; }
+      .nav-preview__links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       HEADER
+       ============================================================ -->
+  <div class="guide-header">
+    <p class="guide-header__label">Digitaler Neustart · Dominik C. Daniels</p>
+    <h1>Design Guide<br>Arzt &amp; Praxis</h1>
+    <p>Typografie, Farben, Komponenten — für Ärzte, Therapeuten, Zahnärzte &amp; lokale Gesundheitsdienstleister</p>
+  </div>
+
+  <div style="max-width: 900px; margin: 0 auto;">
+
+    <!-- ============================================================
+         1. FARBEN
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">01 — Farben</p>
+
+      <div class="token-row">
+        <div class="token-swatch" style="background: #FFFFFF; border: 2px solid #eee;"></div>
+        <span class="token-name">--color-bg / --color-surface</span>
+        <span class="token-value">#FFFFFF</span>
+        <span class="token-use">Seitenhintergrund, Karten, Formulare</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #F0F6FF;"></div>
+        <span class="token-name">--color-surface-alt</span>
+        <span class="token-value">#F0F6FF</span>
+        <span class="token-use">Alternativ-Sections, Badge-Hintergrund</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #5AACF0;"></div>
+        <span class="token-name">--color-accent-light</span>
+        <span class="token-value">#5AACF0</span>
+        <span class="token-use">Gradient oben, Hover-Glanz, Trust-Elemente</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #1A6FC4;"></div>
+        <span class="token-name">--color-accent</span>
+        <span class="token-value">#1A6FC4</span>
+        <span class="token-use">Links, Icons, Fokus-Ränder, Text-Akzente</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #0D4A8C;"></div>
+        <span class="token-name">--color-accent-dark</span>
+        <span class="token-value">#0D4A8C</span>
+        <span class="token-use">Gradient unten, Footer, Dunkel-Surfaces</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch swatch-gradient"></div>
+        <span class="token-name">--gradient-accent</span>
+        <span class="token-value">180deg: #5AACF0 → #1A6FC4 → #0D4A8C</span>
+        <span class="token-use">Primär-Button, Anruf-CTA</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #0D1B2A;"></div>
+        <span class="token-name">--color-text</span>
+        <span class="token-value">#0D1B2A</span>
+        <span class="token-use">Überschriften, Primärtext</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #5A6A7A;"></div>
+        <span class="token-name">--color-text-muted</span>
+        <span class="token-value">#5A6A7A</span>
+        <span class="token-use">Untertexte, Öffnungszeiten, Beschreibungen</span>
+      </div>
+      <div class="token-row">
+        <div class="token-swatch" style="background: #D6E4F5;"></div>
+        <span class="token-name">--color-border</span>
+        <span class="token-value">#D6E4F5</span>
+        <span class="token-use">Karten-Ränder, Trennlinien, Input-Felder</span>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         2. TYPOGRAFIE
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">02 — Typografie</p>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 32px;">
+        <div>
+          <p style="font-family: var(--font-ui); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #B0B0B0; margin-bottom: 12px;">Überschriften — Lora</p>
+          <p style="font-family: 'Lora', serif; font-size: 1.6rem; font-weight: 700; color: var(--color-text); line-height: 1.3; margin-bottom: 6px;">Ihre Gesundheit<br><em>in besten Händen</em></p>
+          <p style="font-family: var(--font-ui); font-size: 0.75rem; color: #B0B0B0;">Serif · Autorität · Wärme · Trust</p>
+        </div>
+        <div>
+          <p style="font-family: var(--font-ui); font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #B0B0B0; margin-bottom: 12px;">Fließtext & UI — Poppins</p>
+          <p style="font-family: 'Poppins', sans-serif; font-size: 1rem; color: var(--color-text-muted); line-height: 1.7; margin-bottom: 6px;">Wir begleiten Sie von der Diagnose bis zur Behandlung. Transparent, kompetent und mit Zeit für Ihre Fragen.</p>
+          <p style="font-family: var(--font-ui); font-size: 0.75rem; color: #B0B0B0;">Sans-Serif · Klar · Modern · Lesbar</p>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="type-row">
+        <div class="label">Hero Title · Lora 700 · clamp(2rem → 3.5rem)</div>
+        <div class="t-hero">Ihre Praxis in <em style="color: var(--color-accent);">Musterstadt</em></div>
+      </div>
+      <div class="type-row">
+        <div class="label">H2 · Lora 600 · clamp(1.5rem → 2rem)</div>
+        <div class="t-h2">Unsere Leistungen</div>
+      </div>
+      <div class="type-row">
+        <div class="label">H3 · Lora 600 · 1.25rem</div>
+        <div class="t-h3">Allgemeinmedizin</div>
+      </div>
+      <div class="type-row">
+        <div class="label">Lead · Poppins 400 · 1.125rem</div>
+        <div class="t-lead">Wir nehmen uns Zeit für Sie. Kompetente Beratung und transparente Behandlung in entspannter Atmosphäre.</div>
+      </div>
+      <div class="type-row">
+        <div class="label">Body · Poppins 400 · 1rem</div>
+        <div class="t-body">Unsere Praxis ist montags bis freitags für Sie geöffnet. Bei akuten Beschwerden rufen Sie uns bitte an.</div>
+      </div>
+      <div class="type-row">
+        <div class="label">Small · Poppins 400 · 0.875rem</div>
+        <div class="t-small">Alle Angaben ohne Gewähr. Für medizinische Notfälle wenden Sie sich an den Notruf 112.</div>
+      </div>
+      <div class="type-row">
+        <div class="label">Label / Eyebrow · Poppins 600 · 0.75rem · uppercase</div>
+        <div class="t-label">Was wir anbieten</div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         3. BUTTONS & BADGES
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">03 — Buttons &amp; Badges</p>
+
+      <p style="font-family: var(--font-ui); font-size: 0.75rem; color: #B0B0B0; margin-bottom: 16px;">Alle Buttons: Poppins 600 · pill-radius · Gradient vertikal 180°</p>
+
+      <div class="btn-row">
+        <a href="#" class="btn btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Termin anfragen
+        </a>
+        <a href="#" class="btn btn-secondary">Mehr erfahren</a>
+        <a href="#" class="btn btn-ghost">Leistungen</a>
+      </div>
+
+      <div class="btn-row" style="margin-top: 12px;">
+        <span class="badge badge-accent">Kassenarzt</span>
+        <span class="badge badge-accent">Privatpatienten</span>
+        <span class="badge badge-muted">Seit 2003</span>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         4. NAVBAR
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">04 — Navbar</p>
+      <nav class="nav-preview" aria-label="Vorschau Navbar">
+        <span class="nav-preview__logo">Dr. med. Musterarzt</span>
+        <ul class="nav-preview__links">
+          <li><a href="#">Home</a></li>
+          <li><a href="#">Leistungen</a></li>
+          <li><a href="#">Anfahrt</a></li>
+          <li><a href="#">Kontakt</a></li>
+        </ul>
+        <a href="#" class="btn btn-primary" style="font-size: 0.8rem; padding: 10px 20px;">Termin anfragen</a>
+      </nav>
+      <p style="font-family: var(--font-ui); font-size: 0.75rem; color: #B0B0B0; margin-top: 12px;">Sticky · Backdrop-blur · Border-bottom var(--color-border)</p>
+    </div>
+
+    <!-- ============================================================
+         5. HERO-VORSCHAU
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">05 — Hero Section</p>
+      <div class="hero-preview">
+        <span class="eyebrow">Ihre Praxis · Musterstadt</span>
+        <h2>Medizin mit <em>Herz</em><br>und Kompetenz</h2>
+        <p>Kurzer, ehrlicher Satz über die Praxis. Was den Unterschied macht. Für wen Sie da sind.</p>
+        <div class="actions">
+          <a href="#" class="btn btn-primary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            Termin anfragen
+          </a>
+          <a href="#" class="btn btn-secondary">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Jetzt anrufen
+          </a>
+        </div>
+        <div class="trust-strip" style="margin-top: 36px;">
+          <div class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span>4,9 Sterne · Google</span>
+          </div>
+          <div class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Kassenarzt &amp; Privatpatient</span>
+          </div>
+          <div class="trust-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            <span>Seit über 20 Jahren</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         6. LEISTUNGSKARTEN
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">06 — Leistungskarten</p>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h3>Allgemeinmedizin</h3>
+          <p>Hausärztliche Betreuung für die ganze Familie – von der Vorsorge bis zur Akutbehandlung.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <h3>Vorsorge</h3>
+          <p>Regelmäßige Check-ups und Früherkennungsuntersuchungen für Ihre langfristige Gesundheit.</p>
+        </div>
+        <div class="card">
+          <div class="card__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3>Reisemedizin</h3>
+          <p>Impfberatung und Reisemedizin für alle Reiseziele. Frühzeitig Termin sichern.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         7. ÖFFNUNGSZEITEN + ANRUF-CTA
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">07 — Öffnungszeiten &amp; Anruf-CTA</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start;">
+        <div class="oz-preview">
+          <h3>Öffnungszeiten</h3>
+          <div class="oz-row today"><span class="day">Montag</span><span class="time">08:00 – 12:30</span></div>
+          <div class="oz-row"><span class="day">Dienstag</span><span class="time">08:00 – 12:30</span></div>
+          <div class="oz-row"><span class="day">Mittwoch</span><span class="time">08:00 – 12:30</span></div>
+          <div class="oz-row"><span class="day">Donnerstag</span><span class="time">08:00 – 12:30</span></div>
+          <div class="oz-row"><span class="day">Freitag</span><span class="time">08:00 – 12:00</span></div>
+          <div class="oz-row closed"><span class="day">Samstag</span><span class="time">Geschlossen</span></div>
+        </div>
+        <div class="phone-cta-block">
+          <p>Lieber direkt einen Termin vereinbaren?</p>
+          <a href="tel:+49XXXXXXXXX" class="btn btn-phone">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Jetzt anrufen
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         8. KONTAKTFORMULAR
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">08 — Kontaktformular</p>
+      <div class="form-preview">
+        <h3>Terminanfrage senden</h3>
+        <div class="form-group">
+          <label>Ihr Name *</label>
+          <input type="text" placeholder="Dr. Erika Musterfrau" />
+        </div>
+        <div class="form-group">
+          <label>E-Mail-Adresse *</label>
+          <input type="email" placeholder="erika@beispiel.de" />
+        </div>
+        <div class="form-group">
+          <label>Ihr Anliegen *</label>
+          <textarea placeholder="Kurze Beschreibung Ihres Anliegens oder gewünschten Termins."></textarea>
+        </div>
+        <a href="#" class="btn btn-primary" style="width: 100%; justify-content: center;">
+          Anfrage absenden
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         9. FOOTER
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">09 — Footer</p>
+      <div class="footer-preview">
+        <span class="footer-preview__brand">Dr. med. Musterarzt</span>
+        <ul class="footer-preview__links">
+          <li><a href="#">Impressum</a></li>
+          <li><a href="#">Datenschutz</a></li>
+        </ul>
+        <p class="footer-preview__copy">&copy; 2025 Dr. med. Musterarzt</p>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         10. CSS-SNIPPET ZUM KOPIEREN
+         ============================================================ -->
+    <div class="guide-section">
+      <p class="guide-label">10 — CSS-Variablen zum Einfügen ins Template</p>
+      <p style="font-family: var(--font-ui); font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 8px;">
+        Den folgenden Block in <code style="background:#eee; padding: 2px 6px; border-radius: 4px;">digitaler-neustart-template.html</code>
+        als :root einfügen und den bestehenden :root ersetzen.
+      </p>
+      <div class="code-block"><span class="comment">/* ── STYLEGUIDE: ARZT / PRAXIS ─────────────────────────── */</span>
+<span class="property">:root</span> {
+  <span class="comment">/* Hintergründe */</span>
+  <span class="property">--color-bg</span>:            <span class="value">#FFFFFF</span>;
+  <span class="property">--color-surface</span>:        <span class="value">#FFFFFF</span>;
+  <span class="property">--color-surface-alt</span>:    <span class="value">#F0F6FF</span>;
+
+  <span class="comment">/* Text */</span>
+  <span class="property">--color-text</span>:           <span class="value">#0D1B2A</span>;
+  <span class="property">--color-text-muted</span>:     <span class="value">#5A6A7A</span>;
+
+  <span class="comment">/* Akzentfarben */</span>
+  <span class="property">--color-accent-light</span>:   <span class="value">#5AACF0</span>;
+  <span class="property">--color-accent</span>:         <span class="value">#1A6FC4</span>;
+  <span class="property">--color-accent-dark</span>:    <span class="value">#0D4A8C</span>;
+  <span class="property">--color-accent-light-bg</span>:<span class="value">#F0F6FF</span>;
+
+  <span class="comment">/* Gradient – vertikal Oben→Unten */</span>
+  <span class="property">--gradient-accent</span>: <span class="value">linear-gradient(
+    180deg,
+    #5AACF0 0%,
+    #1A6FC4 55%,
+    #0D4A8C 100%
+  )</span>;
+
+  <span class="comment">/* Hero-Hintergrund */</span>
+  <span class="property">--gradient-surface</span>: <span class="value">linear-gradient(
+    180deg,
+    #EBF4FF 0%,
+    #FFFFFF 100%
+  )</span>;
+
+  <span class="comment">/* Ränder & Schatten */</span>
+  <span class="property">--color-border</span>:         <span class="value">#D6E4F5</span>;
+  <span class="property">--color-border-focus</span>:   <span class="value">#1A6FC4</span>;
+  <span class="property">--shadow-btn</span>:  <span class="value">0 4px 14px rgba(26,111,196,0.35)</span>;
+  <span class="property">--shadow-md</span>:   <span class="value">0 4px 16px rgba(13,75,140,0.10)</span>;
+
+  <span class="comment">/* Typografie */</span>
+  <span class="property">--font-display</span>:   <span class="value">'Lora', Georgia, serif</span>;
+  <span class="property">--font-body</span>:      <span class="value">'Poppins', system-ui, sans-serif</span>;
+  <span class="property">--font-ui</span>:        <span class="value">'Poppins', system-ui, sans-serif</span>;
+
+  <span class="comment">/* Layout */</span>
+  <span class="property">--radius-sm</span>:   <span class="value">4px</span>;
+  <span class="property">--radius-md</span>:   <span class="value">10px</span>;
+  <span class="property">--radius-lg</span>:   <span class="value">18px</span>;
+  <span class="property">--radius-pill</span>: <span class="value">999px</span>;
+  <span class="property">--max-width</span>:   <span class="value">1100px</span>;
+  <span class="property">--section-gap</span>: <span class="value">96px</span>;
+}</div>
+
+      <p style="font-family: var(--font-ui); font-size: 0.75rem; color: #B0B0B0; margin-top: 16px;">
+        Google Fonts Import für &lt;head&gt;:<br>
+        <code style="background:#eee; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-top: 6px;">https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap</code>
+      </p>
+    </div>
+
+  </div><!-- /max-width wrapper -->
+
+</body>
+</html>

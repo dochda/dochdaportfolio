@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+       SEO-BASICS — Hier anpassen
+       ============================================================ -->
+  <title>Praxis Dr. Musterarzt – Hausarzt & Allgemeinmedizin in Musterstadt</title>
+  <meta name="description" content="Hausärztliche Praxis in Musterstadt. Allgemeinmedizin, Vorsorge & Akutversorgung für die ganze Familie. Jetzt Termin vereinbaren." />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:title" content="Praxis Dr. Musterarzt – Hausarzt in Musterstadt" />
+  <meta property="og:description" content="Kompetente Hausarztpraxis in Musterstadt. Für Kassenpatienten und Privatpatienten." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.praxis-musterarzt.de" />
+
+  <!-- ============================================================
+       SCHEMA.ORG MedicalBusiness — Wichtig für Google
+       Alle Felder mit echten Daten befüllen
+       ============================================================ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalBusiness",
+    "name": "Praxis Dr. med. Musterarzt",
+    "medicalSpecialty": "Allgemeinmedizin",
+    "description": "Hausärztliche Praxis für die ganze Familie in Musterstadt.",
+    "url": "https://www.praxis-musterarzt.de",
+    "telephone": "+49-XXX-XXXXXXXX",
+    "email": "praxis@musterarzt.de",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Musterstraße 1",
+      "addressLocality": "Musterstadt",
+      "postalCode": "00000",
+      "addressCountry": "DE"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+        "opens": "08:00",
+        "closes": "12:30"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Thursday"],
+        "opens": "14:30",
+        "closes": "17:30"
+      }
+    ],
+    "image": "https://www.praxis-musterarzt.de/assets/praxis.jpg"
+  }
+  </script>
+
+  <!-- Lora + Poppins — Arzt Styleguide -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       ARZT STYLEGUIDE — CSS CUSTOM PROPERTIES
+       Digitaler Neustart · Dominik C. Daniels
+       ============================================================ */
+    :root {
+      /* Hintergründe */
+      --color-bg:           #FFFFFF;
+      --color-surface:      #FFFFFF;
+      --color-surface-alt:  #EDF9FC;
+
+      /* Text */
+      --color-text:         #0B1F26;
+      --color-text-muted:   #4A6570;
+      --color-text-light:   #8AADB8;
+
+      /* Akzent — Türkis-Gradient vertikal */
+      --color-accent-light: #00B4D8;
+      --color-accent:       #0096B7;
+      --color-accent-dark:  #0077B6;
+
+      --gradient-accent: linear-gradient(
+        180deg,
+        #00B4D8 0%,
+        #0096B7 50%,
+        #0077B6 100%
+      );
+
+      --gradient-surface: linear-gradient(
+        180deg,
+        #E0F7FC 0%,
+        #FFFFFF 100%
+      );
+
+      /* Ränder & Schatten */
+      --color-border:       #C4E8F0;
+      --color-border-focus: #0096B7;
+      --shadow-sm:  0 1px 4px rgba(0,119,182,0.07);
+      --shadow-md:  0 4px 16px rgba(0,119,182,0.10);
+      --shadow-lg:  0 8px 32px rgba(0,119,182,0.13);
+      --shadow-btn: 0 4px 14px rgba(0,150,183,0.38);
+
+      /* Typografie */
+      --font-display: 'Lora', Georgia, serif;
+      --font-body:    'Poppins', system-ui, sans-serif;
+      --font-ui:      'Poppins', system-ui, sans-serif;
+
+      /* Layout */
+      --radius-sm:   4px;
+      --radius-md:   10px;
+      --radius-lg:   18px;
+      --radius-pill: 999px;
+      --max-width:   1100px;
+      --section-gap: 96px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-weight: 400;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a   { color: inherit; text-decoration: none; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.25;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 14px;
+    }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--color-border);
+      transition: box-shadow 0.2s;
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 2px 20px rgba(0,119,182,0.08);
+    }
+
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .navbar__logo {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Türkis-Punkt als dezentes Markenzeichen */
+    .navbar__logo::before {
+      content: '';
+      display: block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gradient-accent);
+      flex-shrink: 0;
+    }
+
+    .navbar__links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .navbar__links a {
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      transition: color 0.15s;
+    }
+
+    .navbar__links a:hover { color: var(--color-accent); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-text);
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--color-text);
+      transition: color 0.15s;
+    }
+
+    .mobile-menu a:hover { color: var(--color-accent); }
+
+    .mobile-menu__close {
+      position: absolute;
+      top: 20px; right: 24px;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      line-height: 1;
+    }
+
+    @media (max-width: 768px) {
+      .navbar__links { display: none; }
+      .navbar__cta   { display: none; }
+      .hamburger     { display: flex; }
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border-radius: var(--radius-pill);
+      padding: 14px 28px;
+      cursor: pointer;
+      border: none;
+      transition: filter 0.2s, transform 0.15s, box-shadow 0.2s;
+      text-decoration: none;
+      white-space: nowrap;
+      line-height: 1;
+    }
+
+    .btn-primary {
+      background: var(--gradient-accent);
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0,150,183,0.42);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--color-accent);
+      border: 1.5px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-accent);
+      background: var(--color-surface-alt);
+    }
+
+    .btn-phone {
+      background: var(--gradient-accent);
+      color: #fff;
+      font-size: 1rem;
+      padding: 18px 32px;
+      width: 100%;
+      justify-content: center;
+      box-shadow: var(--shadow-btn);
+      border-radius: var(--radius-pill);
+    }
+
+    .btn-phone:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    /* ============================================================
+       SECTION 1 — HERO
+       ============================================================ */
+    .hero {
+      background: var(--gradient-surface);
+      padding: 80px 0 72px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Dezenter Hintergrundkreis */
+    .hero::after {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,180,216,0.10) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-surface-alt);
+      color: var(--color-accent);
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--color-border);
+      margin-bottom: 24px;
+    }
+
+    .hero__eyebrow::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-accent-light);
+    }
+
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .hero__title em {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+
+    .hero__subtitle {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--color-text-muted);
+      margin-bottom: 36px;
+      max-width: 460px;
+      line-height: 1.8;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Trust-Signale */
+    .hero__trust {
+      display: flex;
+      gap: 24px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+
+    .trust-item svg { color: var(--color-accent); flex-shrink: 0; }
+
+    /* Hero-Bild */
+    .hero__image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* Türkiser Glow-Rahmen */
+    .hero__image::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--color-border);
+      pointer-events: none;
+    }
+
+    .hero__image img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ⚠️ Foto-Platzhalter */
+    .placeholder-image {
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--color-surface-alt);
+      color: var(--color-text-light);
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .placeholder-image svg { opacity: 0.35; color: var(--color-accent); }
+
+    .placeholder-label {
+      display: inline-block;
+      background: #FFF3CD;
+      color: #856404;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-sm);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 768px) {
+      .hero { padding: 48px 0 56px; }
+      .hero__inner { grid-template-columns: 1fr; gap: 36px; }
+      .hero__image { order: -1; }
+      .hero__title { font-size: 2rem; }
+    }
+
+    /* ============================================================
+       SECTION 2 — LEISTUNGEN
+       ============================================================ */
+    .leistungen {
+      padding: var(--section-gap) 0;
+      background: var(--color-surface);
+    }
+
+    .leistungen__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      max-width: 420px;
+    }
+
+    /* Karten als Grid */
+    .leistungen__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .leistung-card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    .leistung-card:hover {
+      border-color: var(--color-accent);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .leistung-card__icon {
+      width: 42px;
+      height: 42px;
+      background: var(--color-surface-alt);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent);
+      margin-bottom: 14px;
+    }
+
+    .leistung-card h3 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+    }
+
+    .leistung-card p {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+    }
+
+    /* Bild sticky rechts */
+    .leistungen__image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      position: sticky;
+      top: 84px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .leistungen__image img { width: 100%; height: 100%; object-fit: cover; }
+
+    @media (max-width: 900px) {
+      .leistungen__grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .leistungen__inner { grid-template-columns: 1fr; }
+      .leistungen__image { aspect-ratio: 4/3; position: static; }
+      .leistungen__grid  { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .leistungen__grid { grid-template-columns: 1fr; }
+    }
+
+    /* ============================================================
+       SECTION 3 — ANFAHRT & ÖFFNUNGSZEITEN
+       ============================================================ -->
+    .anfahrt {
+      padding: var(--section-gap) 0;
+      background: var(--color-surface-alt);
+    }
+
+    .anfahrt__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .anfahrt__info h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      margin-bottom: 28px;
+    }
+
+    .info-block {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+      margin-bottom: 14px;
+    }
+
+    .info-block__label {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-light);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .info-block__label svg { color: var(--color-accent); }
+
+    .info-block address {
+      font-style: normal;
+      font-size: 0.95rem;
+      font-weight: 400;
+      line-height: 1.8;
+      color: var(--color-text);
+    }
+
+    /* Öffnungszeiten */
+    .oeffnungszeiten {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px 26px;
+    }
+
+    .oeffnungszeiten__label {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-text-light);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .oeffnungszeiten__label svg { color: var(--color-accent); }
+
+    .oz-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--color-border);
+      font-size: 0.875rem;
+      font-weight: 400;
+    }
+
+    .oz-row:last-child { border-bottom: none; }
+
+    .oz-row .day  { color: var(--color-text); font-weight: 500; }
+    .oz-row .time { color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+    .oz-row.today .day  { color: var(--color-accent); font-weight: 600; }
+    .oz-row.today .time { color: var(--color-accent); font-weight: 600; }
+    .oz-row.closed .time { color: var(--color-text-light); }
+
+    /* Notfall-Hinweis */
+    .notfall-hinweis {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+      font-weight: 400;
+    }
+
+    .notfall-hinweis strong {
+      color: var(--color-text);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* Karte */
+    .anfahrt__map {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--color-border);
+      position: sticky;
+      top: 84px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .anfahrt__map iframe { width: 100%; height: 100%; border: none; display: block; }
+
+    .map-placeholder {
+      width: 100%;
+      min-height: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: var(--color-surface);
+      color: var(--color-text-light);
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-align: center;
+      padding: 24px;
+    }
+
+    .map-placeholder svg { color: var(--color-accent); opacity: 0.4; }
+
+    @media (max-width: 768px) {
+      .anfahrt__inner { grid-template-columns: 1fr; }
+      .anfahrt__map { position: static; }
+      .map-placeholder { min-height: 260px; }
+    }
+
+    /* ============================================================
+       SECTION 4 — KONTAKT
+       ============================================================ */
+    .kontakt {
+      padding: var(--section-gap) 0;
+      background: var(--color-surface);
+    }
+
+    .kontakt__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .kontakt__intro h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      margin-bottom: 16px;
+    }
+
+    .kontakt__intro > p {
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 32px;
+    }
+
+    .kontakt__channels {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 32px;
+    }
+
+    .channel-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      font-weight: 400;
+    }
+
+    .channel-item svg { color: var(--color-accent); flex-shrink: 0; }
+    .channel-item a { color: var(--color-text); transition: color 0.15s; }
+    .channel-item a:hover { color: var(--color-accent); }
+
+    /* Anruf-CTA */
+    .phone-cta-block {
+      background: var(--gradient-accent);
+      color: #fff;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      text-align: center;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .phone-cta-block p {
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0.85;
+      margin-bottom: 16px;
+    }
+
+    .phone-cta-block .btn-phone {
+      background: rgba(255,255,255,0.18);
+      border: 1.5px solid rgba(255,255,255,0.4);
+      backdrop-filter: blur(4px);
+    }
+
+    .phone-cta-block .btn-phone:hover {
+      background: rgba(255,255,255,0.28);
+    }
+
+    /* Formular */
+    .contact-form {
+      background: var(--color-bg);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-form h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 26px;
+    }
+
+    .form-group { margin-bottom: 18px; }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 13px 16px;
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: #fff;
+      color: var(--color-text);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 400;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--color-border-focus);
+      box-shadow: 0 0 0 3px rgba(0,150,183,0.12);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 120px; }
+
+    /* Honeypot */
+    .honeypot { display: none !important; }
+
+    .form-group.required label::after {
+      content: ' *';
+      color: var(--color-accent);
+    }
+
+    .form-submit { width: 100%; padding: 16px; }
+
+    .form-note {
+      font-size: 0.75rem;
+      color: var(--color-text-light);
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    .form-note a {
+      text-decoration: underline;
+      color: var(--color-text-muted);
+    }
+
+    .form-success {
+      display: none;
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      border-left: 3px solid var(--color-accent);
+      color: var(--color-accent);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 768px) {
+      .kontakt__inner { grid-template-columns: 1fr; gap: 40px; }
+      .contact-form { padding: 24px 18px; }
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      background: var(--color-text);
+      padding: 40px 0;
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer__brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .footer__brand::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color-accent-light);
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .footer__links a {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+      transition: color 0.15s;
+    }
+
+    .footer__links a:hover { color: rgba(255,255,255,0.85); }
+
+    .footer__copy {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    @media (max-width: 600px) {
+      .footer__inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+
+    /* ============================================================
+       UTILITIES
+       ============================================================ */
+    .visually-hidden {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <header class="navbar" id="navbar" role="banner">
+    <div class="container">
+      <nav class="navbar__inner" aria-label="Hauptnavigation">
+
+        <!-- Praxisname — hier anpassen -->
+        <a href="#home" class="navbar__logo" aria-label="Zur Startseite">
+          Praxis Dr. med. Musterarzt
+        </a>
+
+        <ul class="navbar__links" role="list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#leistungen">Leistungen</a></li>
+          <li><a href="#anfahrt">Anfahrt</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+
+        <a href="#kontakt" class="btn btn-primary navbar__cta">Termin anfragen</a>
+
+        <button class="hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+
+      </nav>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Navigation">
+    <button class="mobile-menu__close" id="menuClose" aria-label="Menü schließen">&#215;</button>
+    <a href="#home"       onclick="closeMobileMenu()">Home</a>
+    <a href="#leistungen" onclick="closeMobileMenu()">Leistungen</a>
+    <a href="#anfahrt"    onclick="closeMobileMenu()">Anfahrt</a>
+    <a href="#kontakt"    onclick="closeMobileMenu()">Kontakt</a>
+    <a href="#kontakt" class="btn btn-primary" onclick="closeMobileMenu()" style="margin-top: 8px;">Termin anfragen</a>
+  </div>
+
+  <main>
+
+    <!-- ============================================================
+         SECTION 1 — HERO
+         ============================================================ -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__inner">
+
+          <div class="hero__content">
+            <!-- Eyebrow — Fachgebiet & Ort -->
+            <span class="hero__eyebrow">Allgemeinmedizin · Musterstadt</span>
+
+            <!-- Headline: Ton warmherzig, Lora italic als Akzent -->
+            <h1 class="hero__title" id="hero-title">
+              Ihre Gesundheit<br>
+              in <em>vertrauten Händen.</em>
+            </h1>
+
+            <p class="hero__subtitle">
+              Kurzer, ruhiger Satz der beschreibt für wen die Praxis da ist
+              und was Patienten erwarten können. Kein Klinik-Jargon —
+              menschlich und klar.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#kontakt" class="btn btn-primary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/></svg>
+                Termin anfragen
+              </a>
+              <a href="tel:+49XXXXXXXXX" class="btn btn-secondary">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                Anrufen
+              </a>
+            </div>
+
+            <!-- Trust-Signale -->
+            <div class="hero__trust" aria-label="Vertrauenssignale">
+              <div class="trust-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                <span>4,9 Sterne bei Google</span>
+              </div>
+              <div class="trust-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Kasse &amp; Privat</span>
+              </div>
+              <div class="trust-item">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span>Seit über XX Jahren</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero-Bild -->
+          <div class="hero__image" role="img" aria-label="Praxisimpression">
+            <!-- ⚠️ FOTO-PLATZHALTER
+                 Empfehlung: Arzt/Ärztin im Gespräch mit Patient, Praxisraum oder Team
+                 Maße: 1200 × 900 px (4:3) · Midjourney: "general practitioner doctor
+                 in bright modern medical office, warm natural light, patient
+                 consultation, candid, no stock photo feel --ar 4:3 --style raw" -->
+            <div class="placeholder-image" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <p>Praxisfoto /<br>Arzt-Patienten-Gespräch</p>
+              <span class="placeholder-label">⚠️ Vor Veröffentlichung ersetzen</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2 — LEISTUNGEN
+         ============================================================ -->
+    <section class="leistungen" id="leistungen" aria-labelledby="leistungen-title">
+      <div class="container">
+        <div class="leistungen__inner">
+
+          <!-- Links: Text + Karten -->
+          <div>
+            <div class="section-header fade-in">
+              <span class="section-label">Was wir anbieten</span>
+              <h2 id="leistungen-title">Unsere Leistungen</h2>
+              <p>Kurzer Einleitungssatz was die Praxis auszeichnet — was Patienten hier konkret bekommen und was nicht woanders.</p>
+            </div>
+
+            <div class="leistungen__grid">
+
+              <!-- Karte 1 -->
+              <article class="leistung-card fade-in">
+                <div class="leistung-card__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <h3>Allgemeinmedizin</h3>
+                <p>Hausärztliche Grundversorgung für die ganze Familie — von Akutbehandlung bis Langzeitbetreuung.</p>
+              </article>
+
+              <!-- Karte 2 -->
+              <article class="leistung-card fade-in">
+                <div class="leistung-card__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3>Vorsorge &amp; Check-up</h3>
+                <p>Regelmäßige Früherkennungsuntersuchungen und Gesundheits-Check-ups für Ihre Vorsorge.</p>
+              </article>
+
+              <!-- Karte 3 -->
+              <article class="leistung-card fade-in">
+                <div class="leistung-card__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 000-7.78z"/></svg>
+                </div>
+                <h3>Chronische Erkrankungen</h3>
+                <p>Langfristige Betreuung bei Diabetes, Bluthochdruck, Schilddrüse und weiteren Erkrankungen.</p>
+              </article>
+
+              <!-- Karte 4 -->
+              <article class="leistung-card fade-in">
+                <div class="leistung-card__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                </div>
+                <h3>Hausbesuche</h3>
+                <p>Besuche bei Pflegebedürftigen und Patienten, die die Praxis nicht aufsuchen können.</p>
+              </article>
+
+              <!-- Karte 5 -->
+              <article class="leistung-card fade-in">
+                <div class="leistung-card__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+                </div>
+                <h3>Reisemedizin</h3>
+                <p>Reiseberatung und Impfungen für alle Reiseziele. Bitte rechtzeitig Termin vereinbaren.</p>
+              </article>
+
+              <!-- Karte 6 — bei Bedarf entfernen -->
+              <article class="leistung-card fade-in">
+                <div class="leistung-card__icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </div>
+                <h3>Atteste &amp; Gutachten</h3>
+                <p>Krankschreibungen, Schul-Atteste, Sportuntauglichkeit und ärztliche Bescheinigungen.</p>
+              </article>
+
+            </div>
+          </div>
+
+          <!-- Rechts: Bild sticky -->
+          <div class="leistungen__image fade-in" role="img" aria-label="Praxisimpression Leistungen">
+            <!-- ⚠️ FOTO-PLATZHALTER
+                 Empfehlung: Praxisraum, Wartezimmer oder Behandlungszimmer
+                 Maße: 900 × 1200 px (3:4) · Midjourney: "bright clean modern
+                 general practice medical office interior, natural light, calm,
+                 no people, architectural photography --ar 3:4 --style raw" -->
+            <div class="placeholder-image" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <p>Praxisraum /<br>Wartezimmer</p>
+              <span class="placeholder-label">⚠️ Vor Veröffentlichung ersetzen</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3 — ANFAHRT & ÖFFNUNGSZEITEN
+         ============================================================ -->
+    <section class="anfahrt" id="anfahrt" aria-labelledby="anfahrt-title">
+      <div class="container">
+        <div class="anfahrt__inner">
+
+          <!-- Info-Spalte -->
+          <div class="anfahrt__info fade-in">
+            <span class="section-label">Wo wir sind</span>
+            <h2 id="anfahrt-title">Anfahrt &amp;<br>Sprechzeiten</h2>
+
+            <div class="info-block">
+              <div class="info-block__label">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Adresse
+              </div>
+              <address>
+                <!-- Adresse anpassen -->
+                <p>
+                  Praxis Dr. med. Musterarzt<br>
+                  Musterstraße 1 · 1. OG<br>
+                  00000 Musterstadt
+                </p>
+              </address>
+            </div>
+
+            <div class="oeffnungszeiten" aria-label="Sprechzeiten">
+              <div class="oeffnungszeiten__label">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                Sprechzeiten
+              </div>
+              <!-- data-day: 0=So, 1=Mo, 2=Di, 3=Mi, 4=Do, 5=Fr, 6=Sa -->
+              <div class="oz-row" data-day="1"><span class="day">Montag</span><span class="time">08:00 – 12:30 · 14:30 – 17:30</span></div>
+              <div class="oz-row" data-day="2"><span class="day">Dienstag</span><span class="time">08:00 – 12:30 · 14:30 – 17:30</span></div>
+              <div class="oz-row" data-day="3"><span class="day">Mittwoch</span><span class="time">08:00 – 12:30</span></div>
+              <div class="oz-row" data-day="4"><span class="day">Donnerstag</span><span class="time">08:00 – 12:30 · 14:30 – 17:30</span></div>
+              <div class="oz-row" data-day="5"><span class="day">Freitag</span><span class="time">08:00 – 12:00</span></div>
+              <div class="oz-row closed" data-day="6"><span class="day">Samstag</span><span class="time">Geschlossen</span></div>
+              <div class="oz-row closed" data-day="0"><span class="day">Sonntag</span><span class="time">Geschlossen</span></div>
+            </div>
+
+            <!-- Notfall-Hinweis — in Deutschland empfohlen -->
+            <div class="notfall-hinweis" role="note">
+              <strong>Notfall außerhalb der Sprechzeiten?</strong>
+              Ärztlicher Bereitschaftsdienst: <strong>116&nbsp;117</strong> &nbsp;·&nbsp; Notruf: <strong>112</strong>
+            </div>
+          </div>
+
+          <!-- Karte -->
+          <div class="anfahrt__map fade-in" aria-label="Standort auf der Karte">
+            <!--
+              ⚠️ GOOGLE MAPS EMBED:
+              1. maps.google.com → Adresse suchen
+              2. Teilen → Karte einbetten → Link kopieren
+              3. <iframe> unten einkommentieren und src tauschen
+            -->
+            <div class="map-placeholder" aria-label="Karte folgt">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <p>Google Maps Embed<br>hier einfügen</p>
+              <span class="placeholder-label">⚠️ Vor Veröffentlichung ersetzen</span>
+            </div>
+            <!--
+            <iframe
+              src="https://www.google.com/maps/embed?pb=HIER_EMBED_CODE"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Standort Praxis Dr. Musterarzt"
+              style="height:100%; min-height:400px;">
+            </iframe>
+            -->
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4 — KONTAKT
+         ============================================================ -->
+    <section class="kontakt" id="kontakt" aria-labelledby="kontakt-title">
+      <div class="container">
+        <div class="kontakt__inner">
+
+          <!-- Linke Spalte -->
+          <div class="kontakt__intro fade-in">
+            <span class="section-label">Kontakt</span>
+            <h2 id="kontakt-title">Termin anfragen.</h2>
+            <p>
+              Nutzen Sie das Formular für Terminanfragen oder allgemeine Fragen.
+              Wir melden uns in der Regel innerhalb eines Werktags bei Ihnen.
+              Für dringende Anliegen rufen Sie uns bitte direkt an.
+            </p>
+
+            <div class="kontakt__channels" aria-label="Kontaktmöglichkeiten">
+              <div class="channel-item">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                <a href="tel:+49XXXXXXXXX">+49 XXX XXXXXXX</a>
+              </div>
+              <div class="channel-item">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <a href="mailto:praxis@musterarzt.de">praxis@musterarzt.de</a>
+              </div>
+              <div class="channel-item">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Musterstraße 1, 00000 Musterstadt</span>
+              </div>
+            </div>
+
+            <!-- Anruf-CTA -->
+            <div class="phone-cta-block">
+              <p>Lieber direkt einen Termin vereinbaren?</p>
+              <a href="tel:+49XXXXXXXXX" class="btn btn-phone">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                Jetzt anrufen
+              </a>
+            </div>
+          </div>
+
+          <!-- Rechte Spalte: Formular -->
+          <div class="fade-in">
+            <div class="contact-form">
+              <h3>Terminanfrage senden</h3>
+
+              <!--
+                Formular-Backend:
+                → Formspree.io (kostenlos bis 50/Monat):
+                  action="https://formspree.io/f/XXXXXXXX" method="POST"
+                → Im Framer-Build: Framer Forms verwenden
+              -->
+              <form id="contactForm" novalidate>
+
+                <!-- Honeypot Spam-Schutz -->
+                <div class="honeypot" aria-hidden="true">
+                  <label for="website">Website leer lassen</label>
+                  <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="form-group required">
+                  <label for="name">Ihr Name</label>
+                  <input type="text" id="name" name="name" placeholder="Erika Musterfrau" required autocomplete="name" />
+                </div>
+
+                <div class="form-group required">
+                  <label for="email">E-Mail-Adresse</label>
+                  <input type="email" id="email" name="email" placeholder="erika@beispiel.de" required autocomplete="email" />
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">Telefon (optional)</label>
+                  <input type="tel" id="phone" name="phone" placeholder="+49 XXX XXXXXXX" autocomplete="tel" />
+                </div>
+
+                <!-- Kassenart — praxisrelevant -->
+                <div class="form-group">
+                  <label for="versicherung">Versicherung</label>
+                  <select id="versicherung" name="versicherung">
+                    <option value="" disabled selected>Bitte wählen</option>
+                    <option value="gesetzlich">Gesetzlich versichert (GKV)</option>
+                    <option value="privat">Privatpatient (PKV)</option>
+                    <option value="selbstzahler">Selbstzahler</option>
+                  </select>
+                </div>
+
+                <div class="form-group required">
+                  <label for="message">Ihr Anliegen</label>
+                  <textarea id="message" name="message" placeholder="Worum geht es? Terminwunsch, Frage zur Praxis oder sonstige Mitteilung." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary form-submit">
+                  Anfrage absenden
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+
+                <p class="form-note">
+                  Pflichtfelder sind mit * markiert. Ihre Angaben werden
+                  ausschließlich zur Bearbeitung Ihrer Anfrage genutzt und nicht
+                  an Dritte weitergegeben. Weitere Informationen in unserer
+                  <a href="#datenschutz">Datenschutzerklärung</a>.
+                </p>
+
+                <div class="form-success" id="formSuccess" role="alert">
+                  ✓ Vielen Dank! Wir melden uns innerhalb eines Werktags bei Ihnen.
+                </div>
+
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+
+        <span class="footer__brand">Praxis Dr. med. Musterarzt</span>
+
+        <ul class="footer__links" role="list">
+          <!-- Impressum & Datenschutz sind Pflicht. Bei Ärzten ggf. auch Berufsordnung -->
+          <li><a href="/impressum">Impressum</a></li>
+          <li><a href="/datenschutz">Datenschutz</a></li>
+        </ul>
+
+        <p class="footer__copy">&copy; <span id="year"></span> Praxis Dr. med. Musterarzt</p>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+    // Navbar Scroll-Shadow
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // Mobile Menu
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuClose  = document.getElementById('menuClose');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    menuClose.addEventListener('click', closeMobileMenu);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobileMenu(); });
+
+    // Heutigen Tag in Sprechzeiten hervorheben
+    const today = new Date().getDay();
+    document.querySelectorAll('.oz-row').forEach(row => {
+      if (parseInt(row.dataset.day) === today) row.classList.add('today');
+    });
+
+    // Scroll Fade-in
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Formular (Demo — Formspree in Produktion einbinden)
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (document.getElementById('website').value !== '') return; // Honeypot
+
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Bitte füllen Sie alle Pflichtfelder aus.');
+        return;
+      }
+
+      document.getElementById('formSuccess').style.display = 'block';
+      this.reset();
+    });
+
+    // Footer Jahr
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
