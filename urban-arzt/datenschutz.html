@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <title>Datenschutz – Praxis Dr. med. Michael Urban · Kassel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --color-bg:           #FFFFFF;
+      --color-surface-alt:  #F0F6FF;
+      --color-text:         #0D1B2A;
+      --color-text-muted:   #5A6A7A;
+      --color-text-light:   #8FA0B0;
+      --color-accent:       #1A6FC4;
+      --color-accent-dark:  #0D4A8C;
+      --color-border:       #D6E4F5;
+      --shadow-md:  0 4px 16px rgba(13,75,140,0.10);
+      --gradient-surface: linear-gradient(180deg, #EBF4FF 0%, #FFFFFF 100%);
+      --font-display: 'Lora', Georgia, serif;
+      --font-body:    'Poppins', system-ui, sans-serif;
+      --radius-lg:   18px;
+      --max-width:   1100px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--color-accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    h1, h2, h3 { font-family: var(--font-display); line-height: 1.25; }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      transition: box-shadow 0.2s;
+    }
+
+    .navbar.scrolled { box-shadow: var(--shadow-md); }
+
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .navbar__logo {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    .navbar__logo span { color: var(--color-accent); }
+
+    .navbar__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .navbar__back:hover { color: var(--color-accent); text-decoration: none; }
+
+    /* PAGE HERO */
+    .page-hero {
+      background: var(--gradient-surface);
+      padding: 56px 0 44px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .page-hero__breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--color-text-light);
+      margin-bottom: 18px;
+    }
+
+    .page-hero__breadcrumb a { color: var(--color-accent); }
+
+    .page-hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 8px;
+    }
+
+    .page-hero p {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    /* CONTENT */
+    .legal-content {
+      padding: 64px 0 96px;
+    }
+
+    .legal-content__inner {
+      max-width: 720px;
+    }
+
+    .legal-section {
+      margin-bottom: 48px;
+    }
+
+    .legal-section h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .legal-section p {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      margin-bottom: 10px;
+      line-height: 1.75;
+    }
+
+    .legal-section p:last-child { margin-bottom: 0; }
+
+    .legal-section address {
+      font-style: normal;
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      line-height: 1.9;
+    }
+
+    /* Hervorhebungs-Box */
+    .highlight-box {
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      border-left: 4px solid var(--color-accent);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 10px;
+    }
+
+    .highlight-box strong {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 6px;
+    }
+
+    .highlight-box p {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      margin-bottom: 0;
+      line-height: 1.7;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--color-accent-dark);
+      color: #fff;
+      padding: 40px 0;
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer__brand {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer__links a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer__links a:hover { color: #fff; }
+
+    .footer__copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    @media (max-width: 600px) {
+      .footer__inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">Dr. med. <span>Michael Urban</span></a>
+        <a href="index.html" class="navbar__back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Zurück zur Startseite
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Startseite</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        <span>Datenschutz</span>
+      </nav>
+      <h1>Datenschutzerklärung</h1>
+      <p>Stand: Januar 2025</p>
+    </div>
+  </div>
+
+  <main class="legal-content">
+    <div class="container">
+      <div class="legal-content__inner">
+
+        <!-- 1. Verantwortlicher -->
+        <div class="legal-section">
+          <h2>1. Verantwortlicher</h2>
+          <address>
+            Dr. med. Michael Urban<br>
+            Wolfhager Straße 398<br>
+            34128 Kassel<br><br>
+            Telefon: <a href="tel:+49XXXXXXXXX">+49 XXX XXXXXXX</a><br>
+            E-Mail: <a href="mailto:info@praxis-urban-kassel.de">info@praxis-urban-kassel.de</a>
+          </address>
+        </div>
+
+        <!-- 2. Grundsätze -->
+        <div class="legal-section">
+          <h2>2. Grundsätze</h2>
+          <div class="highlight-box">
+            <strong>Diese Website verzichtet vollständig auf Tracking.</strong>
+            <p>Es werden keine Cookies gesetzt, keine Analyse-Tools eingesetzt und keine Daten an Dritte weitergegeben. Es findet keinerlei Verfolgung des Nutzerverhaltens statt.</p>
+          </div>
+        </div>
+
+        <!-- 3. Hosting & Serverdaten -->
+        <div class="legal-section">
+          <h2>3. Hosting &amp; Serverprotokolle</h2>
+          <p>
+            Diese Website wird über einen Webhosting-Anbieter bereitgestellt. Beim Aufruf der Seite werden vom Server automatisch technische Zugriffsdaten protokolliert (sog. Server-Logs). Dazu gehören IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Seite sowie der verwendete Browser.
+          </p>
+          <p>
+            Diese Daten werden ausschließlich zur Sicherstellung des technischen Betriebs benötigt, nicht zur Identifikation von Personen verwendet und nach spätestens 7 Tagen automatisch gelöscht. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse am sicheren Betrieb der Website).
+          </p>
+        </div>
+
+        <!-- 4. Kontaktformular -->
+        <div class="legal-section">
+          <h2>4. Kontaktformular &amp; E-Mail-Anfragen</h2>
+          <div class="highlight-box">
+            <strong>So gehen wir mit Ihrer Anfrage um:</strong>
+            <p>Eingehende E-Mails und Formular-Nachrichten werden ausschließlich zur Kontaktaufnahme per Telefon genutzt. Wir melden uns telefonisch bei Ihnen – nicht per E-Mail. Nach der Kontaktaufnahme wird Ihre E-Mail-Nachricht umgehend gelöscht.</p>
+          </div>
+          <p>
+            Wenn Sie uns über das Kontaktformular oder per E-Mail kontaktieren, werden die von Ihnen angegebenen Daten (Name, E-Mail-Adresse, ggf. Telefonnummer, Nachricht) zur Bearbeitung Ihrer Anfrage verarbeitet.
+          </p>
+          <p>
+            Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragsanbahnung) bzw. Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Beantwortung von Anfragen).
+          </p>
+          <p>
+            Eine Weitergabe Ihrer Daten an Dritte findet nicht statt.
+          </p>
+        </div>
+
+        <!-- 5. Keine Cookies -->
+        <div class="legal-section">
+          <h2>5. Cookies</h2>
+          <p>
+            Diese Website setzt keine Cookies. Es werden weder technisch notwendige noch optionale Cookies verwendet.
+          </p>
+        </div>
+
+        <!-- 6. Keine Analyse-Tools -->
+        <div class="legal-section">
+          <h2>6. Analyse- &amp; Tracking-Tools</h2>
+          <p>
+            Auf dieser Website werden keine Analyse- oder Tracking-Dienste eingesetzt. Es findet keine Auswertung Ihres Nutzerverhaltens statt. Insbesondere werden keine Dienste wie Google Analytics, Meta Pixel oder vergleichbare Tools verwendet.
+          </p>
+        </div>
+
+        <!-- 7. Ihre Rechte -->
+        <div class="legal-section">
+          <h2>7. Ihre Rechte</h2>
+          <p>
+            Sie haben gegenüber uns folgende Rechte hinsichtlich Ihrer personenbezogenen Daten:
+          </p>
+          <p>
+            <strong>Auskunft</strong> (Art. 15 DSGVO) · <strong>Berichtigung</strong> (Art. 16 DSGVO) · <strong>Löschung</strong> (Art. 17 DSGVO) · <strong>Einschränkung der Verarbeitung</strong> (Art. 18 DSGVO) · <strong>Widerspruch</strong> (Art. 21 DSGVO) · <strong>Datenübertragbarkeit</strong> (Art. 20 DSGVO)
+          </p>
+          <p>
+            Zur Ausübung Ihrer Rechte wenden Sie sich bitte per Telefon oder Post an den oben genannten Verantwortlichen.
+          </p>
+          <p>
+            Außerdem haben Sie das Recht, sich bei der zuständigen Datenschutz-Aufsichtsbehörde zu beschweren. In Hessen ist das der Hessische Beauftragte für Datenschutz und Informationsfreiheit, Postfach 3163, 65021 Wiesbaden (<a href="https://www.datenschutz.hessen.de" target="_blank" rel="noopener noreferrer">www.datenschutz.hessen.de</a>).
+          </p>
+        </div>
+
+        <!-- 8. Aktualität -->
+        <div class="legal-section">
+          <h2>8. Aktualität dieser Erklärung</h2>
+          <p>
+            Diese Datenschutzerklärung ist aktuell gültig und hat den Stand Januar 2025. Durch die Weiterentwicklung unserer Website oder aufgrund geänderter gesetzlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung anzupassen.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <span class="footer__brand">Dr. med. Michael Urban</span>
+        <ul class="footer__links">
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+        </ul>
+        <p class="footer__copy">&copy; <span id="year"></span> Dr. med. Michael Urban · Kassel</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

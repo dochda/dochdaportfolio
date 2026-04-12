@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+       KEIN INDEXIEREN — Kundenseite im Digitaler Neustart Paket
+       ============================================================ -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- SEO-BASICS -->
+  <title>Dr. med. Michael Urban – Facharzt für Allgemeinmedizin in Kassel</title>
+  <meta name="description" content="Praxis Dr. Michael Urban – Facharzt für Allgemeinmedizin in Kassel-Wolfsanger. Kassen- und Privatpatienten willkommen. Jetzt Termin anfragen." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dr. med. Michael Urban – Facharzt für Allgemeinmedizin in Kassel" />
+  <meta property="og:description" content="Hausärztliche Betreuung in Kassel-Wolfsanger. Kassen- und Privatpatienten." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.praxis-urban-kassel.de" />
+
+  <!-- SCHEMA.ORG MedicalOrganization -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MedicalOrganization",
+    "name": "Praxis Dr. med. Michael Urban",
+    "description": "Facharzt für Allgemeinmedizin in Kassel. Mitglied im Gesundheitsnetz Nordhessen e.V.",
+    "url": "https://www.praxis-urban-kassel.de",
+    "telephone": "+49-XXX-XXXXXXXX",
+    "email": "info@praxis-urban-kassel.de",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Wolfhager Straße 398",
+      "addressLocality": "Kassel",
+      "postalCode": "34128",
+      "addressCountry": "DE"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday"],
+        "opens": "08:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Tuesday","Wednesday","Thursday"],
+        "opens": "08:00",
+        "closes": "18:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Friday"],
+        "opens": "08:00",
+        "closes": "14:00"
+      }
+    ],
+    "medicalSpecialty": "General Practice"
+  }
+  </script>
+
+  <!-- Google Fonts — Arzt Styleguide -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — Arzt Styleguide (Dominik C. Daniels)
+       ============================================================ */
+    :root {
+      /* Hintergründe */
+      --color-bg:           #FFFFFF;
+      --color-surface:      #FFFFFF;
+      --color-surface-alt:  #F0F6FF;
+
+      /* Text */
+      --color-text:         #0D1B2A;
+      --color-text-muted:   #5A6A7A;
+      --color-text-light:   #8FA0B0;
+
+      /* Akzent */
+      --color-accent-light: #5AACF0;
+      --color-accent:       #1A6FC4;
+      --color-accent-dark:  #0D4A8C;
+
+      --gradient-accent: linear-gradient(180deg, #5AACF0 0%, #1A6FC4 55%, #0D4A8C 100%);
+      --gradient-surface: linear-gradient(180deg, #EBF4FF 0%, #FFFFFF 100%);
+
+      /* Ränder & Schatten */
+      --color-border:       #D6E4F5;
+      --color-border-focus: #1A6FC4;
+      --shadow-sm:  0 1px 4px rgba(13,75,140,0.08);
+      --shadow-md:  0 4px 16px rgba(13,75,140,0.10);
+      --shadow-lg:  0 8px 32px rgba(13,75,140,0.13);
+      --shadow-btn: 0 4px 14px rgba(26,111,196,0.35);
+
+      /* Typografie */
+      --font-display:  'Lora', Georgia, serif;
+      --font-body:     'Poppins', system-ui, sans-serif;
+      --font-ui:       'Poppins', system-ui, sans-serif;
+
+      /* Layout */
+      --radius-sm:   4px;
+      --radius-md:   10px;
+      --radius-lg:   18px;
+      --radius-xl:   28px;
+      --radius-pill: 999px;
+      --max-width:   1100px;
+      --section-gap: 96px;
+    }
+
+    /* ============================================================
+       RESET & BASE
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.2;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      transition: box-shadow 0.2s;
+    }
+
+    .navbar.scrolled { box-shadow: var(--shadow-md); }
+
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .navbar__logo {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .navbar__logo span {
+      color: var(--color-accent);
+    }
+
+    .navbar__links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .navbar__links a {
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      transition: color 0.15s;
+    }
+
+    .navbar__links a:hover { color: var(--color-accent); }
+
+    .navbar__cta {
+      display: none;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-text);
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--color-bg);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--color-text);
+      transition: color 0.15s;
+    }
+
+    .mobile-menu a:hover { color: var(--color-accent); }
+
+    .mobile-menu__close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--color-text-muted);
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: var(--radius-pill);
+      padding: 12px 28px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+      text-decoration: none;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--gradient-accent);
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-primary:hover { box-shadow: 0 6px 20px rgba(26,111,196,0.45); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-accent);
+      border: 2px solid var(--color-accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--color-surface-alt);
+    }
+
+    .btn-phone {
+      background: #fff;
+      color: var(--color-accent-dark);
+      border: 2px solid var(--color-border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-phone:hover {
+      border-color: var(--color-accent);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      background: var(--gradient-surface);
+      padding: 80px 0 72px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -80px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(90,172,240,0.10) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(26,111,196,0.08);
+      border: 1px solid rgba(26,111,196,0.20);
+      border-radius: var(--radius-pill);
+      padding: 6px 16px;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero__badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color-accent-light);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--color-text);
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.15;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--color-accent);
+    }
+
+    .hero__subtitle {
+      font-family: var(--font-ui);
+      font-size: 1rem;
+      color: var(--color-accent-dark);
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero__lead {
+      font-size: 1.05rem;
+      color: var(--color-text-muted);
+      line-height: 1.75;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+
+    .hero__actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero__trust {
+      margin-top: 36px;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+    }
+
+    .trust-item svg { color: var(--color-accent); flex-shrink: 0; }
+
+    /* Hero Bild-Placeholder */
+    .hero__image-wrap {
+      position: relative;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+    }
+
+    .hero__image-placeholder {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: linear-gradient(145deg, var(--color-surface-alt) 0%, #D6E4F5 100%);
+      border-radius: var(--radius-xl);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 2px dashed var(--color-border);
+    }
+
+    .hero__image-placeholder svg {
+      color: var(--color-accent-light);
+      opacity: 0.7;
+    }
+
+    .hero__image-placeholder p {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      color: var(--color-text-light);
+      text-align: center;
+      padding: 0 24px;
+    }
+
+    .hero__image-placeholder strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+
+    /* Tatsächliches Bild wenn vorhanden */
+    .hero__image {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* ============================================================
+       ÜBER MICH
+       ============================================================ */
+    .about {
+      padding: var(--section-gap) 0;
+    }
+
+    .about__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .about h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      margin-bottom: 20px;
+    }
+
+    .about__text p {
+      font-size: 0.975rem;
+      color: var(--color-text-muted);
+      margin-bottom: 16px;
+      line-height: 1.8;
+    }
+
+    .about__meta {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .about__meta-card {
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .about__meta-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--gradient-accent);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .about__meta-card h4 {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+
+    .about__meta-card p {
+      font-family: var(--font-ui);
+      font-size: 0.925rem;
+      font-weight: 600;
+      color: var(--color-text);
+      line-height: 1.4;
+    }
+
+    /* ============================================================
+       LEISTUNGEN
+       ============================================================ */
+    .leistungen {
+      background: var(--color-surface-alt);
+      padding: var(--section-gap) 0;
+    }
+
+    .leistungen__head {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .leistungen__head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      margin-bottom: 12px;
+    }
+
+    .leistungen__head p {
+      font-size: 1rem;
+      color: var(--color-text-muted);
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card__icon {
+      width: 48px;
+      height: 48px;
+      background: var(--gradient-accent);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--color-text);
+    }
+
+    .card p {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       ÖFFNUNGSZEITEN
+       ============================================================ */
+    .sprechzeiten {
+      padding: var(--section-gap) 0;
+    }
+
+    .sprechzeiten__inner {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .sprechzeiten h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      margin-bottom: 28px;
+    }
+
+    .oz-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .oz-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 8px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--color-border);
+      align-items: start;
+      transition: background 0.15s;
+    }
+
+    .oz-row:last-child { border-bottom: none; }
+
+    .oz-row.today {
+      background: rgba(26,111,196,0.05);
+      border-radius: var(--radius-sm);
+      padding-left: 10px;
+      padding-right: 10px;
+      margin: 0 -10px;
+    }
+
+    .oz-row .day {
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-text);
+    }
+
+    .oz-row.today .day { color: var(--color-accent); }
+
+    .oz-row .times {
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+
+    .oz-row.closed .times {
+      color: var(--color-text-light);
+      font-style: italic;
+    }
+
+    .oz-time-block {
+      display: block;
+    }
+
+    /* Rechte Seite: Anruf & Info-Box */
+    .sprechzeiten__aside {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-box {
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .info-box h4 {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 10px;
+    }
+
+    .info-box p {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+    }
+
+    .phone-cta-block {
+      background: var(--color-surface);
+      border: 2px solid var(--color-accent-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .phone-cta-block p {
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      margin-bottom: 14px;
+    }
+
+    .phone-cta-block .btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* ============================================================
+       KONTAKT
+       ============================================================ */
+    .kontakt {
+      background: var(--color-surface-alt);
+      padding: var(--section-gap) 0;
+    }
+
+    .kontakt__inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .kontakt h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      margin-bottom: 12px;
+    }
+
+    .kontakt__lead {
+      font-size: 0.975rem;
+      color: var(--color-text-muted);
+      margin-bottom: 32px;
+      line-height: 1.75;
+    }
+
+    .channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .channel-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    .channel-item svg { color: var(--color-accent); flex-shrink: 0; }
+
+    .channel-item a:hover { color: var(--color-accent); }
+
+    /* Formular */
+    .contact-form {
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-form h3 {
+      font-size: 1.3rem;
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--color-text);
+      margin-bottom: 6px;
+    }
+
+    .form-group.required label::after {
+      content: ' *';
+      color: var(--color-accent);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      color: var(--color-text);
+      background: var(--color-bg);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 11px 15px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .form-group textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--color-border-focus);
+      box-shadow: 0 0 0 3px rgba(26,111,196,0.12);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--color-text-light);
+    }
+
+    .form-submit {
+      width: 100%;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .form-note {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      color: var(--color-text-light);
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    .form-success {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      background: rgba(26,111,196,0.07);
+      border: 1px solid rgba(26,111,196,0.25);
+      border-radius: var(--radius-md);
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      color: var(--color-accent-dark);
+      font-weight: 500;
+    }
+
+    .honeypot { display: none; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      background: var(--color-accent-dark);
+      color: #fff;
+      padding: 40px 0;
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer__brand {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer__links a {
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      transition: color 0.15s;
+    }
+
+    .footer__links a:hover { color: #fff; }
+
+    .footer__copy {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ============================================================
+       ANIMATION — Fade In
+       ============================================================ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       RESPONSIVE — Mobile First
+       ============================================================ */
+    @media (max-width: 900px) {
+      :root { --section-gap: 64px; }
+
+      .navbar__links { display: none; }
+      .hamburger { display: flex; }
+
+      .hero__inner,
+      .about__inner,
+      .sprechzeiten__inner,
+      .kontakt__inner {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero { padding: 56px 0 48px; }
+
+      .hero__image-wrap { order: -1; }
+      .hero__image-placeholder { aspect-ratio: 3/2; }
+
+      .card-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .oz-row { grid-template-columns: 120px 1fr; }
+
+      .contact-form { padding: 28px 20px; }
+    }
+
+    @media (min-width: 620px) {
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .navbar__cta { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Hauptnavigation">
+    <div class="container">
+      <div class="navbar__inner">
+
+        <a href="#" class="navbar__logo">
+          Dr. med. <span>Michael Urban</span>
+        </a>
+
+        <ul class="navbar__links" role="list">
+          <li><a href="#leistungen">Leistungen</a></li>
+          <li><a href="igel-leistungen.html">IGeL-Leistungen</a></li>
+          <li><a href="#sprechzeiten">Sprechzeiten</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+
+        <a href="#kontakt" class="btn btn-primary navbar__cta">
+          Termin anfragen
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+
+        <button class="hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobilmenü">
+    <button class="mobile-menu__close" id="menuClose" aria-label="Menü schließen">&times;</button>
+    <a href="#leistungen" onclick="closeMobileMenu()">Leistungen</a>
+    <a href="igel-leistungen.html" onclick="closeMobileMenu()">IGeL-Leistungen</a>
+    <a href="#sprechzeiten" onclick="closeMobileMenu()">Sprechzeiten</a>
+    <a href="#kontakt" onclick="closeMobileMenu()">Kontakt</a>
+    <a href="#kontakt" class="btn btn-primary" onclick="closeMobileMenu()">Termin anfragen</a>
+  </div>
+
+  <main>
+
+    <!-- ============================================================
+         HERO
+         ============================================================ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__inner">
+
+          <!-- Text -->
+          <div class="fade-in">
+            <div class="hero__badge">
+              <span class="hero__badge-dot"></span>
+              Kassel · Wolfsanger
+            </div>
+
+            <h1 id="hero-title">
+              Ihre Hausarztpraxis<br>
+              <em>mit Herz</em>
+            </h1>
+
+            <p class="hero__subtitle">Dr. med. Michael Urban · Facharzt für Allgemeinmedizin</p>
+
+            <p class="hero__lead">
+              Umfassende hausärztliche Betreuung für die ganze Familie – persönlich, kompetent und mit Zeit für das Wesentliche. Kassen- und Privatpatienten herzlich willkommen.
+            </p>
+
+            <div class="hero__actions">
+              <a href="#kontakt" class="btn btn-primary">
+                Termin anfragen
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a href="#sprechzeiten" class="btn btn-outline">
+                Sprechzeiten
+              </a>
+            </div>
+
+            <div class="hero__trust">
+              <div class="trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <span>Kassenarzt &amp; Privatpatient</span>
+              </div>
+              <div class="trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+                <span>Gesundheitsnetz Nordhessen</span>
+              </div>
+              <div class="trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                <span>Termine nach Vereinbarung</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bild -->
+          <div class="hero__image-wrap fade-in">
+            <img src="urban-bilder/praxis-dr-urban.jpeg"
+                 alt="Praxis Dr. med. Michael Urban in Kassel"
+                 class="hero__image" />
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ÜBER MICH
+         ============================================================ -->
+    <section class="about" id="ueber-mich" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about__inner">
+
+          <div class="about__text fade-in">
+            <span class="section-label">Über die Praxis</span>
+            <h2 id="about-title">Persönliche Betreuung, der Sie vertrauen können</h2>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+            </p>
+            <p>
+              Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.
+            </p>
+            <p>
+              Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae.
+            </p>
+          </div>
+
+          <div class="about__meta fade-in">
+            <div class="about__meta-card">
+              <div class="about__meta-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <div>
+                <h4>Fachgebiet</h4>
+                <p>Facharzt für Allgemeinmedizin</p>
+              </div>
+            </div>
+
+            <div class="about__meta-card">
+              <div class="about__meta-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <h4>Adresse</h4>
+                <p>Wolfhager Straße 398<br>34128 Kassel</p>
+              </div>
+            </div>
+
+            <div class="about__meta-card">
+              <div class="about__meta-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+              </div>
+              <div>
+                <h4>Abrechnungsart</h4>
+                <p>Kasse · Privat · Selbstzahler</p>
+              </div>
+            </div>
+
+            <div class="about__meta-card">
+              <div class="about__meta-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+              </div>
+              <div>
+                <h4>Netzwerk</h4>
+                <p>Gesundheitsnetz Nordhessen e.V.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         LEISTUNGEN
+         ============================================================ -->
+    <section class="leistungen" id="leistungen" aria-labelledby="leistungen-title">
+      <div class="container">
+        <div class="leistungen__head fade-in">
+          <span class="section-label">Unser Angebot</span>
+          <h2 id="leistungen-title">Leistungen der Praxis</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minima veniam.</p>
+        </div>
+
+        <div class="card-grid">
+
+          <!-- Leistung 1 -->
+          <div class="card fade-in">
+            <div class="card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <h3>Leistung 1</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+          </div>
+
+          <!-- Leistung 2 -->
+          <div class="card fade-in">
+            <div class="card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3>Leistung 2</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+          </div>
+
+          <!-- Leistung 3 -->
+          <div class="card fade-in">
+            <div class="card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <h3>Leistung 3</h3>
+            <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur excepteur.</p>
+          </div>
+
+          <!-- Leistung 4 -->
+          <div class="card fade-in">
+            <div class="card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l3 3 8-8"/><path d="M20 12a8 8 0 11-16 0 8 8 0 0116 0z"/></svg>
+            </div>
+            <h3>Leistung 4</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed perspiciatis unde omnis iste natus error sit voluptatem.</p>
+          </div>
+
+          <!-- Leistung 5 -->
+          <div class="card fade-in">
+            <div class="card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>Leistung 5</h3>
+            <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit sed quia consequuntur magni dolores eos.</p>
+          </div>
+
+          <!-- Leistung 6 -->
+          <div class="card fade-in">
+            <div class="card__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 10-16 0"/></svg>
+            </div>
+            <h3>Leistung 6</h3>
+            <p>Ut enim ad minima veniam quis nostrum exercitationem ullam corporis suscipit laboriosam nisi ut aliquid ex ea commodi.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SPRECHZEITEN
+         ============================================================ -->
+    <section class="sprechzeiten" id="sprechzeiten" aria-labelledby="sprechzeiten-title">
+      <div class="container">
+        <div class="sprechzeiten__inner">
+
+          <div class="fade-in">
+            <span class="section-label">Wann wir für Sie da sind</span>
+            <h2 id="sprechzeiten-title">Sprechzeiten</h2>
+
+            <!-- Öffnungszeiten laut Screenshot -->
+            <div role="table" aria-label="Sprechzeiten">
+
+              <div class="oz-row" data-day="1" role="row">
+                <span class="day" role="cell">Montag</span>
+                <span class="times" role="cell">
+                  <span class="oz-time-block">08:00 – 11:30 Uhr</span>
+                  <span class="oz-time-block">16:00 – 18:00 Uhr</span>
+                </span>
+              </div>
+
+              <div class="oz-row" data-day="2" role="row">
+                <span class="day" role="cell">Dienstag</span>
+                <span class="times" role="cell">
+                  <span class="oz-time-block">08:00 – 11:30 Uhr</span>
+                </span>
+              </div>
+
+              <div class="oz-row" data-day="3" role="row">
+                <span class="day" role="cell">Mittwoch</span>
+                <span class="times" role="cell">
+                  <span class="oz-time-block">08:00 – 11:30 Uhr</span>
+                </span>
+              </div>
+
+              <div class="oz-row" data-day="4" role="row">
+                <span class="day" role="cell">Donnerstag</span>
+                <span class="times" role="cell">
+                  <span class="oz-time-block">08:00 – 11:30 Uhr</span>
+                  <span class="oz-time-block">16:00 – 18:00 Uhr</span>
+                </span>
+              </div>
+
+              <div class="oz-row" data-day="5" role="row">
+                <span class="day" role="cell">Freitag</span>
+                <span class="times" role="cell">
+                  <span class="oz-time-block">08:00 – 14:00 Uhr</span>
+                </span>
+              </div>
+
+              <div class="oz-row closed" data-day="6" role="row">
+                <span class="day" role="cell">Samstag</span>
+                <span class="times" role="cell">Geschlossen</span>
+              </div>
+
+              <div class="oz-row closed" data-day="0" role="row">
+                <span class="day" role="cell">Sonntag</span>
+                <span class="times" role="cell">Geschlossen</span>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Rechte Seite -->
+          <div class="sprechzeiten__aside fade-in">
+
+            <div class="info-box">
+              <h4>Terminvereinbarung</h4>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Termine können telefonisch während der Sprechzeiten vereinbart werden.
+              </p>
+            </div>
+
+            <div class="info-box">
+              <h4>Hinweis Kassenpatienten</h4>
+              <p>
+                Sed do eiusmod tempor incididunt. Als Kassenpatient bringen Sie bitte Ihre Krankenkassenkarte mit. Lorem ipsum dolor sit amet consectetur.
+              </p>
+            </div>
+
+            <div class="phone-cta-block">
+              <p>Lieber direkt einen Termin vereinbaren?</p>
+              <!-- Telefonnummer anpassen -->
+              <a href="tel:+49XXXXXXXXX" class="btn btn-phone">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                Jetzt anrufen
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         KONTAKT
+         ============================================================ -->
+    <section class="kontakt" id="kontakt" aria-labelledby="kontakt-title">
+      <div class="container">
+        <div class="kontakt__inner">
+
+          <!-- Links: Infos -->
+          <div class="fade-in">
+            <span class="section-label">Kontakt aufnehmen</span>
+            <h2 id="kontakt-title">Terminanfrage &amp; Kontakt</h2>
+            <p class="kontakt__lead">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, wir melden uns schnellstmöglich zurück.
+            </p>
+
+            <div class="channel-list">
+              <div class="channel-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 8.81 19.79 19.79 0 01.01 2.18 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                <!-- Telefonnummer anpassen -->
+                <a href="tel:+49XXXXXXXXX">+49 XXX XXXXXXX</a>
+              </div>
+              <div class="channel-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <!-- E-Mail anpassen -->
+                <a href="mailto:info@praxis-urban-kassel.de">info@praxis-urban-kassel.de</a>
+              </div>
+              <div class="channel-item">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span>Wolfhager Straße 398, 34128 Kassel</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rechts: Formular -->
+          <div class="fade-in">
+            <div class="contact-form">
+              <h3>Terminanfrage senden</h3>
+
+              <!--
+                Formular-Backend-Hinweis:
+                Für reines HTML → Formspree.io (kostenlos bis 50 Nachrichten/Monat)
+                action="https://formspree.io/f/XXXXXXXX" method="POST"
+                Im Framer-Template: Framer Forms verwenden
+              -->
+              <form id="contactForm" novalidate>
+
+                <!-- Honeypot Spam-Schutz -->
+                <div class="honeypot" aria-hidden="true">
+                  <label for="website">Website leer lassen</label>
+                  <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+                </div>
+
+                <div class="form-group required">
+                  <label for="name">Ihr Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    placeholder="Max Mustermann"
+                    required
+                    autocomplete="name"
+                  />
+                </div>
+
+                <div class="form-group required">
+                  <label for="email">E-Mail-Adresse</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="max@beispiel.de"
+                    required
+                    autocomplete="email"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">Telefon (optional)</label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    placeholder="+49 XXX XXXXXXX"
+                    autocomplete="tel"
+                  />
+                </div>
+
+                <div class="form-group required">
+                  <label for="message">Ihr Anliegen</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Kurze Beschreibung Ihres Anliegens oder des gewünschten Termins."
+                    required
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary form-submit">
+                  Anfrage absenden
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </button>
+
+                <p class="form-note">
+                  Pflichtfelder sind mit * markiert. Ihre Daten werden ausschließlich zur Bearbeitung Ihrer Anfrage verwendet. Weitere Informationen in unserer
+                  <a href="datenschutz.html" style="text-decoration:underline;">Datenschutzerklärung</a>.
+                </p>
+
+                <div class="form-success" id="formSuccess" role="alert">
+                  ✓ Vielen Dank! Wir melden uns schnellstmöglich bei Ihnen.
+                </div>
+
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <span class="footer__brand">Dr. med. Michael Urban</span>
+        <ul class="footer__links" role="list">
+          <li><a href="impressum.html" id="impressum">Impressum</a></li>
+          <li><a href="datenschutz.html" id="datenschutz">Datenschutz</a></li>
+        </ul>
+        <p class="footer__copy">&copy; <span id="year"></span> Dr. med. Michael Urban · Kassel</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+    // --- Navbar Scroll-Shadow ---
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // --- Mobile Menu ---
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuClose  = document.getElementById('menuClose');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    menuClose.addEventListener('click', closeMobileMenu);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileMenu();
+    });
+
+    // --- Heutigen Tag in Öffnungszeiten hervorheben ---
+    const today = new Date().getDay();
+    document.querySelectorAll('.oz-row').forEach(row => {
+      if (parseInt(row.dataset.day) === today) {
+        row.classList.add('today');
+      }
+    });
+
+    // --- Scroll Fade-in ---
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // --- Formular Demo-Handling ---
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (document.getElementById('website').value !== '') return;
+
+      const name    = document.getElementById('name').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alert('Bitte füllen Sie alle Pflichtfelder aus.');
+        return;
+      }
+
+      document.getElementById('formSuccess').style.display = 'block';
+      this.reset();
+    });
+
+    // --- Footer Jahr ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+       KEIN INDEXIEREN — Kundenseite im Digitaler Neustart Paket
+       ============================================================ -->
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- SEO-BASICS -->
+  <title>IGeL-Leistungen – Praxis Dr. med. Michael Urban · Kassel</title>
+  <meta name="description" content="Individuelle Gesundheitsleistungen (IGeL) der Praxis Dr. Urban in Kassel. Zusatzleistungen auf Wunsch des Patienten." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="IGeL-Leistungen – Praxis Dr. med. Michael Urban" />
+  <meta property="og:description" content="Individuelle Gesundheitsleistungen in Kassel." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.praxis-urban-kassel.de/igel-leistungen.html" />
+
+  <!-- Google Fonts — Arzt Styleguide -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — Arzt Styleguide (Dominik C. Daniels)
+       ============================================================ */
+    :root {
+      --color-bg:           #FFFFFF;
+      --color-surface:      #FFFFFF;
+      --color-surface-alt:  #F0F6FF;
+      --color-text:         #0D1B2A;
+      --color-text-muted:   #5A6A7A;
+      --color-text-light:   #8FA0B0;
+      --color-accent-light: #5AACF0;
+      --color-accent:       #1A6FC4;
+      --color-accent-dark:  #0D4A8C;
+      --gradient-accent:    linear-gradient(180deg, #5AACF0 0%, #1A6FC4 55%, #0D4A8C 100%);
+      --gradient-surface:   linear-gradient(180deg, #EBF4FF 0%, #FFFFFF 100%);
+      --color-border:       #D6E4F5;
+      --color-border-focus: #1A6FC4;
+      --shadow-sm:  0 1px 4px rgba(13,75,140,0.08);
+      --shadow-md:  0 4px 16px rgba(13,75,140,0.10);
+      --shadow-lg:  0 8px 32px rgba(13,75,140,0.13);
+      --shadow-btn: 0 4px 14px rgba(26,111,196,0.35);
+      --font-display: 'Lora', Georgia, serif;
+      --font-body:    'Poppins', system-ui, sans-serif;
+      --font-ui:      'Poppins', system-ui, sans-serif;
+      --radius-sm:   4px;
+      --radius-md:   10px;
+      --radius-lg:   18px;
+      --radius-xl:   28px;
+      --radius-pill: 999px;
+      --max-width:   1100px;
+      --section-gap: 96px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      line-height: 1.2;
+    }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    /* ============================================================
+       NAVBAR
+       ============================================================ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      transition: box-shadow 0.2s;
+    }
+
+    .navbar.scrolled { box-shadow: var(--shadow-md); }
+
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .navbar__logo {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-text);
+    }
+
+    .navbar__logo span { color: var(--color-accent); }
+
+    .navbar__links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .navbar__links a {
+      font-family: var(--font-ui);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      transition: color 0.15s;
+    }
+
+    .navbar__links a:hover,
+    .navbar__links a.active { color: var(--color-accent); }
+
+    .navbar__cta { display: none; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--color-text);
+      border-radius: 2px;
+      transition: all 0.25s;
+    }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--color-bg);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 36px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--color-text);
+      transition: color 0.15s;
+    }
+
+    .mobile-menu a:hover { color: var(--color-accent); }
+
+    .mobile-menu__close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      cursor: pointer;
+      color: var(--color-text-muted);
+    }
+
+    /* ============================================================
+       BUTTONS
+       ============================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      font-size: 0.9rem;
+      border-radius: var(--radius-pill);
+      padding: 12px 28px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      text-decoration: none;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--gradient-accent);
+      color: #fff;
+      box-shadow: var(--shadow-btn);
+    }
+
+    .btn-primary:hover { box-shadow: 0 6px 20px rgba(26,111,196,0.45); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--color-accent);
+      border: 2px solid var(--color-accent);
+    }
+
+    .btn-outline:hover { background: var(--color-surface-alt); }
+
+    /* ============================================================
+       PAGE HERO (Unterseiten-Variante)
+       ============================================================ */
+    .page-hero {
+      background: var(--gradient-surface);
+      padding: 64px 0 52px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .page-hero__breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      color: var(--color-text-light);
+      margin-bottom: 20px;
+    }
+
+    .page-hero__breadcrumb a {
+      color: var(--color-accent);
+      transition: opacity 0.15s;
+    }
+
+    .page-hero__breadcrumb a:hover { opacity: 0.75; }
+
+    .page-hero__breadcrumb svg { color: var(--color-text-light); }
+
+    .page-hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--color-text);
+      margin-bottom: 14px;
+    }
+
+    .page-hero__lead {
+      font-size: 1rem;
+      color: var(--color-text-muted);
+      max-width: 620px;
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    .page-hero__info-row {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .info-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(26,111,196,0.07);
+      border: 1px solid rgba(26,111,196,0.18);
+      border-radius: var(--radius-pill);
+      padding: 7px 16px;
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--color-accent-dark);
+    }
+
+    .info-pill svg { color: var(--color-accent); flex-shrink: 0; }
+
+    /* ============================================================
+       IGEL INFO BOX
+       ============================================================ */
+    .igel-info {
+      padding: 56px 0 40px;
+    }
+
+    .igel-info__box {
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      border-left: 4px solid var(--color-accent);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      max-width: 760px;
+    }
+
+    .igel-info__box svg { color: var(--color-accent); flex-shrink: 0; margin-top: 3px; }
+
+    .igel-info__box h4 {
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 6px;
+    }
+
+    .igel-info__box p {
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       IGEL LEISTUNGEN — Karten
+       ============================================================ */
+    .igel-leistungen {
+      padding: 0 0 var(--section-gap);
+    }
+
+    .igel-leistungen__head {
+      margin-bottom: 48px;
+    }
+
+    .igel-leistungen__head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      margin-bottom: 10px;
+    }
+
+    .igel-leistungen__head p {
+      font-size: 0.975rem;
+      color: var(--color-text-muted);
+      max-width: 560px;
+    }
+
+    .igel-card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    /* Abwechselnd bild links / rechts */
+    .igel-card {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      background: var(--color-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s;
+    }
+
+    .igel-card:hover { box-shadow: var(--shadow-lg); }
+
+    .igel-card:nth-child(even) .igel-card__image { order: 2; }
+    .igel-card:nth-child(even) .igel-card__content { order: 1; }
+
+    /* Bild-Bereich */
+    .igel-card__image {
+      position: relative;
+      aspect-ratio: 4/3;
+    }
+
+    .igel-card__image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Platzhalter wenn kein Bild vorhanden */
+    .igel-card__placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(145deg, var(--color-surface-alt) 0%, #D6E4F5 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border-right: 1px dashed var(--color-border);
+    }
+
+    .igel-card:nth-child(even) .igel-card__placeholder {
+      border-right: none;
+      border-left: 1px dashed var(--color-border);
+    }
+
+    .igel-card__placeholder svg { color: var(--color-accent-light); opacity: 0.6; }
+
+    .igel-card__placeholder p {
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      color: var(--color-text-light);
+      text-align: center;
+      padding: 0 20px;
+      line-height: 1.5;
+    }
+
+    .igel-card__placeholder strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--color-accent);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    /* Inhalt */
+    .igel-card__content {
+      padding: 40px 40px 40px 24px;
+    }
+
+    .igel-card:nth-child(even) .igel-card__content {
+      padding: 40px 24px 40px 40px;
+    }
+
+    .igel-card__number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      background: var(--gradient-accent);
+      color: #fff;
+      border-radius: var(--radius-md);
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .igel-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: var(--color-text);
+    }
+
+    .igel-card p {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .igel-card__kosten {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 8px 14px;
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-accent-dark);
+    }
+
+    /* ============================================================
+       CTA SECTION
+       ============================================================ */
+    .igel-cta {
+      background: var(--color-accent-dark);
+      padding: 72px 0;
+      text-align: center;
+    }
+
+    .igel-cta h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      color: #fff;
+      margin-bottom: 14px;
+    }
+
+    .igel-cta p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.72);
+      max-width: 500px;
+      margin: 0 auto 32px;
+      line-height: 1.7;
+    }
+
+    .igel-cta .btn-primary {
+      background: #fff;
+      color: var(--color-accent-dark);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+
+    .igel-cta .btn-primary:hover {
+      box-shadow: 0 6px 24px rgba(0,0,0,0.28);
+    }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    .footer {
+      background: var(--color-accent-dark);
+      color: #fff;
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer__brand {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer__links a {
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      transition: color 0.15s;
+    }
+
+    .footer__links a:hover { color: #fff; }
+
+    .footer__copy {
+      font-family: var(--font-ui);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ============================================================
+       ANIMATION
+       ============================================================ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 900px) {
+      :root { --section-gap: 64px; }
+
+      .navbar__links { display: none; }
+      .hamburger { display: flex; }
+
+      .igel-card {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .igel-card:nth-child(even) .igel-card__image { order: 0; }
+      .igel-card:nth-child(even) .igel-card__content { order: 1; }
+
+      .igel-card__content,
+      .igel-card:nth-child(even) .igel-card__content {
+        padding: 28px 24px;
+      }
+
+      .igel-card__image { aspect-ratio: 16/9; }
+
+      .igel-card__placeholder {
+        border-right: none;
+        border-left: none;
+        border-bottom: 1px dashed var(--color-border);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .navbar__cta { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Hauptnavigation">
+    <div class="container">
+      <div class="navbar__inner">
+
+        <a href="index.html" class="navbar__logo">
+          Dr. med. <span>Michael Urban</span>
+        </a>
+
+        <ul class="navbar__links" role="list">
+          <li><a href="index.html#leistungen">Leistungen</a></li>
+          <li><a href="igel-leistungen.html" class="active">IGeL-Leistungen</a></li>
+          <li><a href="index.html#sprechzeiten">Sprechzeiten</a></li>
+          <li><a href="index.html#kontakt">Kontakt</a></li>
+        </ul>
+
+        <a href="index.html#kontakt" class="btn btn-primary navbar__cta">
+          Termin anfragen
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+
+        <button class="hamburger" id="hamburger" aria-label="Menü öffnen" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Mobilmenü">
+    <button class="mobile-menu__close" id="menuClose" aria-label="Menü schließen">&times;</button>
+    <a href="index.html#leistungen" onclick="closeMobileMenu()">Leistungen</a>
+    <a href="igel-leistungen.html" onclick="closeMobileMenu()">IGeL-Leistungen</a>
+    <a href="index.html#sprechzeiten" onclick="closeMobileMenu()">Sprechzeiten</a>
+    <a href="index.html#kontakt" onclick="closeMobileMenu()">Kontakt</a>
+    <a href="index.html#kontakt" class="btn btn-primary" onclick="closeMobileMenu()">Termin anfragen</a>
+  </div>
+
+  <main>
+
+    <!-- ============================================================
+         PAGE HERO
+         ============================================================ -->
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+
+        <!-- Breadcrumb -->
+        <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Startseite</a>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          <span>IGeL-Leistungen</span>
+        </nav>
+
+        <span class="section-label">Individuelle Gesundheitsleistungen</span>
+        <h1 id="page-title">IGeL-Leistungen</h1>
+        <p class="page-hero__lead">
+          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua – individuelle Zusatzleistungen auf Ihren Wunsch.
+        </p>
+
+        <div class="page-hero__info-row">
+          <span class="info-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Selbstzahlerleistungen
+          </span>
+          <span class="info-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            Termin nach Vereinbarung
+          </span>
+          <span class="info-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Abrechnung nach GOÄ
+          </span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         INFO HINWEIS IGEL
+         ============================================================ -->
+    <div class="igel-info">
+      <div class="container">
+        <div class="igel-info__box fade-in">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div>
+            <h4>Was sind IGeL-Leistungen?</h4>
+            <p>
+              Individuelle Gesundheitsleistungen (IGeL) sind ärztliche Leistungen, die nicht zum Leistungskatalog der gesetzlichen Krankenversicherung gehören. Sie werden auf Wunsch des Patienten angeboten und nach der Gebührenordnung für Ärzte (GOÄ) privat abgerechnet. Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         IGEL LEISTUNGEN
+         ============================================================ -->
+    <section class="igel-leistungen" aria-labelledby="igel-title">
+      <div class="container">
+
+        <div class="igel-leistungen__head fade-in">
+          <span class="section-label">Unser Angebot</span>
+          <h2 id="igel-title">Unsere IGeL-Leistungen</h2>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam quis nostrud.</p>
+        </div>
+
+        <div class="igel-card-list">
+
+          <!-- ── IGeL Leistung 1 ── -->
+          <article class="igel-card fade-in">
+
+            <div class="igel-card__image">
+              <img src="urban-bilder/igel-leistung-1.jpeg"
+                   alt="IGeL-Leistung 1 – Praxis Dr. Urban Kassel" />
+            </div>
+
+            <div class="igel-card__content">
+              <div class="igel-card__number" aria-hidden="true">01</div>
+              <h3>IGeL-Leistung 1</h3>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+              </p>
+              <p>
+                Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.
+              </p>
+              <div class="igel-card__kosten">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                Selbstzahlerleistung · Preis auf Anfrage
+              </div>
+            </div>
+
+          </article>
+
+          <!-- ── IGeL Leistung 2 ── -->
+          <article class="igel-card fade-in">
+
+            <div class="igel-card__image">
+              <img src="urban-bilder/igel-leistung-2.jpeg"
+                   alt="IGeL-Leistung 2 – Praxis Dr. Urban Kassel" />
+            </div>
+
+            <div class="igel-card__content">
+              <div class="igel-card__number" aria-hidden="true">02</div>
+              <h3>IGeL-Leistung 2</h3>
+              <p>
+                Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta.
+              </p>
+              <p>
+                Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione sequi nesciunt.
+              </p>
+              <div class="igel-card__kosten">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                Selbstzahlerleistung · Preis auf Anfrage
+              </div>
+            </div>
+
+          </article>
+
+          <!-- ── IGeL Leistung 3 ── -->
+          <article class="igel-card fade-in">
+
+            <div class="igel-card__image">
+              <img src="urban-bilder/igel-leistung-3.jpeg"
+                   alt="IGeL-Leistung 3 – Praxis Dr. Urban Kassel" />
+            </div>
+
+            <div class="igel-card__content">
+              <div class="igel-card__number" aria-hidden="true">03</div>
+              <h3>IGeL-Leistung 3</h3>
+              <p>
+                At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate.
+              </p>
+              <p>
+                Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur.
+              </p>
+              <div class="igel-card__kosten">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                Selbstzahlerleistung · Preis auf Anfrage
+              </div>
+            </div>
+
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CTA
+         ============================================================ -->
+    <section class="igel-cta" aria-labelledby="igel-cta-title">
+      <div class="container">
+        <h2 id="igel-cta-title">Interesse an einer IGeL-Leistung?</h2>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Wir beraten Sie gerne persönlich in der Praxis.</p>
+        <a href="index.html#kontakt" class="btn btn-primary">
+          Jetzt Termin anfragen
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <span class="footer__brand">Dr. med. Michael Urban</span>
+        <ul class="footer__links" role="list">
+          <li><a href="/impressum">Impressum</a></li>
+          <li><a href="/datenschutz">Datenschutz</a></li>
+        </ul>
+        <p class="footer__copy">&copy; <span id="year"></span> Dr. med. Michael Urban · Kassel</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+       ============================================================ -->
+  <script>
+    // --- Navbar Scroll-Shadow ---
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    // --- Mobile Menu ---
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuClose  = document.getElementById('menuClose');
+
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+
+    menuClose.addEventListener('click', closeMobileMenu);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMobileMenu();
+    });
+
+    // --- Fade-in ---
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // --- Footer Jahr ---
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

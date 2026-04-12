@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <title>Impressum – Praxis Dr. med. Michael Urban · Kassel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --color-bg:           #FFFFFF;
+      --color-surface-alt:  #F0F6FF;
+      --color-text:         #0D1B2A;
+      --color-text-muted:   #5A6A7A;
+      --color-text-light:   #8FA0B0;
+      --color-accent:       #1A6FC4;
+      --color-accent-dark:  #0D4A8C;
+      --color-border:       #D6E4F5;
+      --shadow-md:  0 4px 16px rgba(13,75,140,0.10);
+      --shadow-btn: 0 4px 14px rgba(26,111,196,0.35);
+      --gradient-accent:  linear-gradient(180deg, #5AACF0 0%, #1A6FC4 55%, #0D4A8C 100%);
+      --gradient-surface: linear-gradient(180deg, #EBF4FF 0%, #FFFFFF 100%);
+      --font-display: 'Lora', Georgia, serif;
+      --font-body:    'Poppins', system-ui, sans-serif;
+      --radius-md:   10px;
+      --radius-lg:   18px;
+      --radius-pill: 999px;
+      --max-width:   1100px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--color-bg);
+      color: var(--color-text);
+      font-family: var(--font-body);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--color-accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    h1, h2, h3 { font-family: var(--font-display); line-height: 1.25; }
+
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+      transition: box-shadow 0.2s;
+    }
+
+    .navbar.scrolled { box-shadow: var(--shadow-md); }
+
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .navbar__logo {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--color-text);
+      text-decoration: none;
+    }
+
+    .navbar__logo span { color: var(--color-accent); }
+
+    .navbar__back {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .navbar__back:hover { color: var(--color-accent); text-decoration: none; }
+
+    /* PAGE HERO */
+    .page-hero {
+      background: var(--gradient-surface);
+      padding: 56px 0 44px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .page-hero__breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: var(--color-text-light);
+      margin-bottom: 18px;
+    }
+
+    .page-hero__breadcrumb a { color: var(--color-accent); }
+
+    .page-hero h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 8px;
+    }
+
+    .page-hero p {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+    }
+
+    /* CONTENT */
+    .legal-content {
+      padding: 64px 0 96px;
+    }
+
+    .legal-content__inner {
+      max-width: 720px;
+    }
+
+    .legal-section {
+      margin-bottom: 48px;
+    }
+
+    .legal-section h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .legal-section p {
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      margin-bottom: 10px;
+      line-height: 1.75;
+    }
+
+    .legal-section p:last-child { margin-bottom: 0; }
+
+    .legal-section address {
+      font-style: normal;
+      font-size: 0.9rem;
+      color: var(--color-text-muted);
+      line-height: 1.9;
+    }
+
+    .legal-section a {
+      color: var(--color-accent);
+    }
+
+    .info-box {
+      background: var(--color-surface-alt);
+      border: 1px solid var(--color-border);
+      border-left: 4px solid var(--color-accent);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    .info-box strong {
+      display: block;
+      color: var(--color-text);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--color-accent-dark);
+      color: #fff;
+      padding: 40px 0;
+    }
+
+    .footer__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer__brand {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .footer__links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .footer__links a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer__links a:hover { color: #fff; }
+
+    .footer__copy {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    @media (max-width: 600px) {
+      .footer__inner { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo">Dr. med. <span>Michael Urban</span></a>
+        <a href="index.html" class="navbar__back">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          Zurück zur Startseite
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="container">
+      <nav class="page-hero__breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Startseite</a>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+        <span>Impressum</span>
+      </nav>
+      <h1>Impressum</h1>
+      <p>Angaben gemäß § 5 TMG</p>
+    </div>
+  </div>
+
+  <main class="legal-content">
+    <div class="container">
+      <div class="legal-content__inner">
+
+        <div class="legal-section">
+          <h2>Angaben zum Betreiber</h2>
+          <address>
+            Dr. med. Michael Urban<br>
+            Facharzt für Allgemeinmedizin<br>
+            Wolfhager Straße 398<br>
+            34128 Kassel
+          </address>
+        </div>
+
+        <div class="legal-section">
+          <h2>Kontakt</h2>
+          <p>
+            Telefon: <a href="tel:+49XXXXXXXXX">+49 XXX XXXXXXX</a><br>
+            E-Mail: <a href="mailto:info@praxis-urban-kassel.de">info@praxis-urban-kassel.de</a>
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Berufsbezeichnung &amp; Zulassung</h2>
+          <p>Berufsbezeichnung: Arzt (verliehen in der Bundesrepublik Deutschland)</p>
+          <p>Facharztbezeichnung: Facharzt für Allgemeinmedizin</p>
+          <p>
+            Zuständige Kammer:<br>
+            Landesärztekammer Hessen<br>
+            Im Vogelsgesang 3, 60488 Frankfurt am Main<br>
+            <a href="https://www.laekh.de" target="_blank" rel="noopener noreferrer">www.laekh.de</a>
+          </p>
+          <p>
+            Zuständige Kassenärztliche Vereinigung:<br>
+            Kassenärztliche Vereinigung Hessen<br>
+            Georg-Voigt-Straße 15, 60325 Frankfurt am Main<br>
+            <a href="https://www.kvhessen.de" target="_blank" rel="noopener noreferrer">www.kvhessen.de</a>
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Berufsrechtliche Regelungen</h2>
+          <p>
+            Es gelten folgende berufsrechtliche Regelungen:
+          </p>
+          <p>
+            Berufsordnung der Landesärztekammer Hessen<br>
+            Heilberufsgesetz des Landes Hessen (HeilBG)<br>
+            Musterberufsordnung für die in Deutschland tätigen Ärztinnen und Ärzte (MBO-Ä)
+          </p>
+          <p>
+            Die berufsrechtlichen Regelungen können auf der Website der
+            <a href="https://www.laekh.de" target="_blank" rel="noopener noreferrer">Landesärztekammer Hessen</a> eingesehen werden.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Mitgliedschaft</h2>
+          <p>Gesundheitsnetz Nordhessen e.V.</p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Haftung für Inhalte</h2>
+          <p>
+            Als Diensteanbieter sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen.
+          </p>
+          <p>
+            Die Inhalte dieser Website wurden mit größtmöglicher Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Die auf dieser Website bereitgestellten Informationen ersetzen keine individuelle ärztliche Beratung oder Behandlung.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Haftung für Links</h2>
+          <p>
+            Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Urheberrecht</h2>
+          <p>
+            Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.
+          </p>
+        </div>
+
+        <div class="legal-section">
+          <h2>Streitschlichtung</h2>
+          <p>
+            Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit:
+            <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr</a>
+          </p>
+          <p>
+            Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <span class="footer__brand">Dr. med. Michael Urban</span>
+        <ul class="footer__links">
+          <li><a href="impressum.html">Impressum</a></li>
+          <li><a href="datenschutz.html">Datenschutz</a></li>
+        </ul>
+        <p class="footer__copy">&copy; <span id="year"></span> Dr. med. Michael Urban · Kassel</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
